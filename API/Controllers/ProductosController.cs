@@ -25,6 +25,10 @@ public class ProductosController : BaseController
     public async Task<IActionResult> GetById(string COD_PRODUCTO)
     { var r = await _service.GetByIdAsync(COD_PRODUCTO); return r.Success ? Ok(r) : NotFound(r); }
 
+    [HttpGet("combobox-servicios")]
+    public async Task<IActionResult> GetComboboxServicios()
+    { var r = await _service.GetComboboxServiciosAsync(); return r.Success ? Ok(r) : BadRequest(r); }
+
     [HttpGet("combobox")]
     public async Task<IActionResult> GetCombobox()
     { var r = await _service.GetComboboxAsync(); return r.Success ? Ok(r) : BadRequest(r); }

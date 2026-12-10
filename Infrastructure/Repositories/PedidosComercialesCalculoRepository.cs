@@ -27,10 +27,10 @@ public class PedidosComercialesCalculoRepository : IPedidosComercialesCalculoRep
             commandType: CommandType.StoredProcedure);
     }
 
-    public async Task<PedidosComercialesCalculo?> ShowbyidAsync(int NUM_PEDIDO_COMERCIAL, string COD_TIPO_VALOR_CALCULO)
+    public async Task<PedidosComercialesCalculo?> ShowbyidAsync(string codClaseOperacion, string codTipoOperacion, int NUM_PEDIDO_COMERCIAL, string COD_TIPO_VALOR_CALCULO)
     {
         using var conn = _db.CreateConnection();
-        return await conn.QueryFirstOrDefaultAsync<PedidosComercialesCalculo>(SP.SCHEMAComercial.PedidosComercialesCalculo.Showbyid, new { NUM_PEDIDO_COMERCIAL = NUM_PEDIDO_COMERCIAL, COD_TIPO_VALOR_CALCULO = COD_TIPO_VALOR_CALCULO }, commandType: CommandType.StoredProcedure);
+        return await conn.QueryFirstOrDefaultAsync<PedidosComercialesCalculo>(SP.SCHEMAComercial.PedidosComercialesCalculo.Showbyid, new { COD_CLASE_OPERACION = codClaseOperacion, COD_TIPO_OPERACION = codTipoOperacion, NUM_PEDIDO_COMERCIAL = NUM_PEDIDO_COMERCIAL, COD_TIPO_VALOR_CALCULO = COD_TIPO_VALOR_CALCULO }, commandType: CommandType.StoredProcedure);
     }
 
     public async Task<IEnumerable<ComboboxItem>> ShowcomboxAsync()
@@ -49,6 +49,8 @@ public class PedidosComercialesCalculoRepository : IPedidosComercialesCalculoRep
     {
         using var conn = _db.CreateConnection();
         var p = new DynamicParameters();
+        p.Add("COD_CLASE_OPERACION", dto.COD_CLASE_OPERACION);
+        p.Add("COD_TIPO_OPERACION", dto.COD_TIPO_OPERACION);
         p.Add("NUM_PEDIDO_COMERCIAL", dto.NUM_PEDIDO_COMERCIAL);
         p.Add("COD_TIPO_VALOR_CALCULO", dto.COD_TIPO_VALOR_CALCULO);
         p.Add("COD_TIPO_IMPUESTO", dto.COD_TIPO_IMPUESTO);
@@ -75,6 +77,8 @@ try
     {
         using var conn = _db.CreateConnection();
         var p = new DynamicParameters();
+        p.Add("COD_CLASE_OPERACION", dto.COD_CLASE_OPERACION);
+        p.Add("COD_TIPO_OPERACION", dto.COD_TIPO_OPERACION);
         p.Add("NUM_PEDIDO_COMERCIAL", dto.NUM_PEDIDO_COMERCIAL);
         p.Add("COD_TIPO_VALOR_CALCULO", dto.COD_TIPO_VALOR_CALCULO);
         p.Add("COD_TIPO_IMPUESTO", dto.COD_TIPO_IMPUESTO);
@@ -96,12 +100,12 @@ try
     }
 }
 
-    public async Task<WriteResult> DeleteAsync(int NUM_PEDIDO_COMERCIAL, string COD_TIPO_VALOR_CALCULO)
+    public async Task<WriteResult> DeleteAsync(string codClaseOperacion, string codTipoOperacion, int NUM_PEDIDO_COMERCIAL, string COD_TIPO_VALOR_CALCULO)
     {
         using var conn = _db.CreateConnection();
 try
     {
-                var r = await conn.QueryFirstOrDefaultAsync<WriteResult>(SP.SCHEMAComercial.PedidosComercialesCalculo.Delete, new { NUM_PEDIDO_COMERCIAL = NUM_PEDIDO_COMERCIAL, COD_TIPO_VALOR_CALCULO = COD_TIPO_VALOR_CALCULO }, commandType: CommandType.StoredProcedure);
+                var r = await conn.QueryFirstOrDefaultAsync<WriteResult>(SP.SCHEMAComercial.PedidosComercialesCalculo.Delete, new { COD_CLASE_OPERACION = codClaseOperacion, COD_TIPO_OPERACION = codTipoOperacion, NUM_PEDIDO_COMERCIAL = NUM_PEDIDO_COMERCIAL, COD_TIPO_VALOR_CALCULO = COD_TIPO_VALOR_CALCULO }, commandType: CommandType.StoredProcedure);
         return r ?? new WriteResult { Estado = "OK", AffectedRows = 1 };
     }
     catch (SqlException ex)
@@ -110,7 +114,7 @@ try
         {
             Estado = "ERROR", Mensaje = ex.Message, ErrorNumber = ex.Number,
             ErrorProcedure = SP.SCHEMAComercial.PedidosComercialesCalculo.Delete,
-            SqlSentence = SqlSentenceHelper.Build(SP.SCHEMAComercial.PedidosComercialesCalculo.Delete, new { NUM_PEDIDO_COMERCIAL = NUM_PEDIDO_COMERCIAL, COD_TIPO_VALOR_CALCULO = COD_TIPO_VALOR_CALCULO })
+            SqlSentence = SqlSentenceHelper.Build(SP.SCHEMAComercial.PedidosComercialesCalculo.Delete, new { COD_CLASE_OPERACION = codClaseOperacion, COD_TIPO_OPERACION = codTipoOperacion, NUM_PEDIDO_COMERCIAL = NUM_PEDIDO_COMERCIAL, COD_TIPO_VALOR_CALCULO = COD_TIPO_VALOR_CALCULO })
         };
     }
 }

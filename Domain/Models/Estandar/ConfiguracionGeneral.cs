@@ -168,11 +168,44 @@ public class ConfiguracionGeneral
     // La ruta (ENTORNO.PATHFILES, Rutas de archivos) de donde se importan los XML de los proveedores y las subcarpetas a donde pasan los importados y los que fallaron;
     // el tipo de operación con el que entran si no se elige otro; y las tolerancias de la validación (precio en %, importe por redondeo).
     public string? COD_KEY_PATHFILE_COMPRAS_XML { get; set; }
+    /// <summary>Ruta (ENTORNO.PATHFILES) donde están las imágenes de los productos.</summary>
+    public string? COD_KEY_PATHFILE_IMAGENES_PRODUCTO { get; set; }
+    // Cargos por defecto (ADMINISTRACION.CARGOS): rol de cada trabajador en el restaurante / la programacion de turnos.
+    public int? COD_CARGO_ALMACENERO { get; set; }
+    public int? COD_CARGO_CAJERO { get; set; }
+    public int? COD_CARGO_MOZO { get; set; }
+    public int? COD_CARGO_COCINERO { get; set; }
+    public int? COD_CARGO_ADMINISTRADOR { get; set; }
+    public int? COD_CARGO_GERENTE_GENERAL { get; set; }
+    /// <summary>Producto de SERVICIO (ESTANDAR.PRODUCTOS, familia no bien) con el que se cobra la propina de mozo. Ficha Restaurante.</summary>
+    public string? COD_PRODUCTO_PROPINA_MOZO { get; set; }
+    /// <summary>Tipo de motivo (ESTANDAR.TIPOS_MOTIVOS) de la anulacion de un pedido desde la estacion (Elaboracion). NULL = no se pide motivo. Ficha Restaurante.</summary>
+    public short? COD_TIPO_MOTIVO_ANULACION_ESTACION { get; set; }
+    /// <summary>Mozo generico CAJA (ESTANDAR.ENTIDADES): lleva el pedido cuando no lo lleva un mozo. Ficha Restaurante.</summary>
+    public decimal? COD_ENTIDAD_MOZO_CAJA { get; set; }
+    /// <summary>Producto de SERVICIO Delivery (costo por distancia) que se agrega a los pedidos de delivery. Ficha Restaurante.</summary>
+    public string? COD_PRODUCTO_DELIVERY { get; set; }
+    /// <summary>Operacion (clase + tipo) con la que se registran las compras de bienes y la de servicios; de su formulacion sale el IGV. Gastos de caja y rendicion de cuentas.</summary>
+    public string? COD_CLASE_OPERACION_COMPRAS { get; set; }
+    public string? COD_TIPO_OPERACION_COMPRAS { get; set; }
+    public string? COD_CLASE_OPERACION_SERVICIOS { get; set; }
+    public string? COD_TIPO_OPERACION_SERVICIOS { get; set; }
+    public string? COD_CLASE_OPERACION_HONORARIOS { get; set; }
+    public string? COD_TIPO_OPERACION_HONORARIOS { get; set; }
+    /// <summary>El tipo de concepto financiero (Finanzas) que usa la rendición de cuentas: de él salen los conceptos de sus comprobantes.</summary>
+    public string? COD_TIPO_CONCEPTO_FINANCIERO_RENDICION { get; set; }
+    /// <summary>La distancia por calles del delivery se estima como la linea recta x este factor (1 a 5; por defecto 1.30).</summary>
+    public decimal? NUM_FACTOR_RECORRIDO_DELIVERY { get; set; }
+    public string? DES_PRODUCTO_PROPINA_MOZO { get; set; }
+    public string? DES_TIPO_MOTIVO_ANULACION_ESTACION { get; set; }
+    public string? DES_ENTIDAD_MOZO_CAJA { get; set; }
+    public string? DES_PRODUCTO_DELIVERY { get; set; }
     public string? DES_CARPETA_COMPRAS_PROCESADOS { get; set; }
     public string? DES_CARPETA_COMPRAS_ERRORES { get; set; }
     public string? COD_TIPO_OPERACION_COMPRAS_XML { get; set; }
     public decimal? TAS_TOLERANCIA_PRECIO_COMPRAS { get; set; }
     public decimal? VAL_TOLERANCIA_IMPORTE_COMPRAS { get; set; }
+    public decimal? VAL_DESCUENTO_MAXIMO { get; set; }
     // ── Carga de XML recibidos (pestaña Compras > XML recibidos) ──────────────────────────
     // Las tres carpetas de Outlook (donde llegan los correos, a donde pasan los ya bajados y a donde pasan los que no se pudieron bajar o procesar), cada cuántos minutos se revisa el correo (vacío: 15)
     // y si la carga automática está activa. Los archivos bajados se guardan en la ruta de la pestaña Compras > Registro de compras, con sus mismas subcarpetas de procesados y de errores.
@@ -184,6 +217,12 @@ public class ConfiguracionGeneral
     // ── Validación de comprobantes de pago electrónicos en SUNAT (pestaña Compras) ──────────
     // El usuario SOL (con el RUC delante: 20123456789USUARIO1) va tal cual. La clave SOL NO vuelve nunca a la pantalla: se guarda cifrada y aquí solo se dice si hay una guardada.
     public string? COD_USUARIO_VCDP { get; set; }
+    /// <summary>Entidad que es la empresa (ESTANDAR.ENTIDADES). Valor por defecto de COMERCIAL.CATALOGOS_PRECIOS.COD_ENTIDAD_EMPRESA.</summary>
+    public decimal? COD_ENTIDAD_EMPRESA { get; set; }
+    /// <summary>Clasificación de los productos COMBO: grupo, o grupo + familia, o grupo + familia + subfamilia (lo no indicado = todos).</summary>
+    public string? COD_GRUPO_PRODUCTO_COMBO { get; set; }
+    public string? COD_FAMILIA_PRODUCTO_COMBO { get; set; }
+    public string? COD_SUB_FAMILIA_PRODUCTO_COMBO { get; set; }
     public bool    TIENE_PASSWORD_VCDP { get; set; }
     public string   COD_USUARIO_REGISTRO              { get; set; } = "";
     public string   COD_ESTACION_REGISTRO             { get; set; } = "";
@@ -358,11 +397,40 @@ public class ConfiguracionGeneralSaveDto
     // La ruta (ENTORNO.PATHFILES, Rutas de archivos) de donde se importan los XML de los proveedores y las subcarpetas a donde pasan los importados y los que fallaron;
     // el tipo de operación con el que entran si no se elige otro; y las tolerancias de la validación (precio en %, importe por redondeo).
     public string? COD_KEY_PATHFILE_COMPRAS_XML { get; set; }
+    /// <summary>Ruta (ENTORNO.PATHFILES) donde están las imágenes de los productos.</summary>
+    public string? COD_KEY_PATHFILE_IMAGENES_PRODUCTO { get; set; }
+    // Cargos por defecto (ADMINISTRACION.CARGOS): rol de cada trabajador en el restaurante / la programacion de turnos.
+    public int? COD_CARGO_ALMACENERO { get; set; }
+    public int? COD_CARGO_CAJERO { get; set; }
+    public int? COD_CARGO_MOZO { get; set; }
+    public int? COD_CARGO_COCINERO { get; set; }
+    public int? COD_CARGO_ADMINISTRADOR { get; set; }
+    public int? COD_CARGO_GERENTE_GENERAL { get; set; }
+    /// <summary>Producto de SERVICIO (ESTANDAR.PRODUCTOS, familia no bien) con el que se cobra la propina de mozo. Ficha Restaurante.</summary>
+    public string? COD_PRODUCTO_PROPINA_MOZO { get; set; }
+    /// <summary>Tipo de motivo (ESTANDAR.TIPOS_MOTIVOS) de la anulacion de un pedido desde la estacion (Elaboracion). NULL = no se pide motivo. Ficha Restaurante.</summary>
+    public short? COD_TIPO_MOTIVO_ANULACION_ESTACION { get; set; }
+    /// <summary>Mozo generico CAJA (ESTANDAR.ENTIDADES): lleva el pedido cuando no lo lleva un mozo. Ficha Restaurante.</summary>
+    public decimal? COD_ENTIDAD_MOZO_CAJA { get; set; }
+    /// <summary>Producto de SERVICIO Delivery (costo por distancia) que se agrega a los pedidos de delivery. Ficha Restaurante.</summary>
+    public string? COD_PRODUCTO_DELIVERY { get; set; }
+    /// <summary>Operacion (clase + tipo) con la que se registran las compras de bienes y la de servicios; de su formulacion sale el IGV. Gastos de caja y rendicion de cuentas.</summary>
+    public string? COD_CLASE_OPERACION_COMPRAS { get; set; }
+    public string? COD_TIPO_OPERACION_COMPRAS { get; set; }
+    public string? COD_CLASE_OPERACION_SERVICIOS { get; set; }
+    public string? COD_TIPO_OPERACION_SERVICIOS { get; set; }
+    public string? COD_CLASE_OPERACION_HONORARIOS { get; set; }
+    public string? COD_TIPO_OPERACION_HONORARIOS { get; set; }
+    /// <summary>El tipo de concepto financiero (Finanzas) que usa la rendición de cuentas: de él salen los conceptos de sus comprobantes.</summary>
+    public string? COD_TIPO_CONCEPTO_FINANCIERO_RENDICION { get; set; }
+    /// <summary>La distancia por calles del delivery se estima como la linea recta x este factor (1 a 5; por defecto 1.30).</summary>
+    public decimal? NUM_FACTOR_RECORRIDO_DELIVERY { get; set; }
     public string? DES_CARPETA_COMPRAS_PROCESADOS { get; set; }
     public string? DES_CARPETA_COMPRAS_ERRORES { get; set; }
     public string? COD_TIPO_OPERACION_COMPRAS_XML { get; set; }
     public decimal? TAS_TOLERANCIA_PRECIO_COMPRAS { get; set; }
     public decimal? VAL_TOLERANCIA_IMPORTE_COMPRAS { get; set; }
+    public decimal? VAL_DESCUENTO_MAXIMO { get; set; }
     // ── Carga de XML recibidos (pestaña Compras > XML recibidos) ──────────────────────────
     // Las tres carpetas de Outlook (donde llegan los correos, a donde pasan los ya bajados y a donde pasan los que no se pudieron bajar o procesar), cada cuántos minutos se revisa el correo (vacío: 15)
     // y si la carga automática está activa. Los archivos bajados se guardan en la ruta de la pestaña Compras > Registro de compras, con sus mismas subcarpetas de procesados y de errores.
@@ -374,6 +442,12 @@ public class ConfiguracionGeneralSaveDto
     // ── Validación de comprobantes de pago electrónicos en SUNAT (pestaña Compras) ──────────
     // El usuario SOL (con el RUC delante: 20123456789USUARIO1) va tal cual. La clave SOL NO vuelve nunca a la pantalla: se guarda cifrada y aquí solo se dice si hay una guardada.
     public string? COD_USUARIO_VCDP { get; set; }
+    /// <summary>Entidad que es la empresa (ESTANDAR.ENTIDADES). Valor por defecto de COMERCIAL.CATALOGOS_PRECIOS.COD_ENTIDAD_EMPRESA.</summary>
+    public decimal? COD_ENTIDAD_EMPRESA { get; set; }
+    /// <summary>Clasificación de los productos COMBO: grupo, o grupo + familia, o grupo + familia + subfamilia (lo no indicado = todos).</summary>
+    public string? COD_GRUPO_PRODUCTO_COMBO { get; set; }
+    public string? COD_FAMILIA_PRODUCTO_COMBO { get; set; }
+    public string? COD_SUB_FAMILIA_PRODUCTO_COMBO { get; set; }
     /// <summary>La clave SOL nueva. Vacía no toca la que ya está guardada.</summary>
     public string? DES_PASSWORD_VCDP_NUEVO { get; set; }
     /// <summary>true quita la clave SOL guardada (si no se manda una nueva).</summary>

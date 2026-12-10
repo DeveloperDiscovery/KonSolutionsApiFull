@@ -258,6 +258,14 @@ public static class SP
             public const string Insert = "PROC_COMERCIAL_CATALOGOS_PRECIOS_INSERT";
             public const string Update = "PROC_COMERCIAL_CATALOGOS_PRECIOS_UPDATE";
             public const string Delete = "PROC_COMERCIAL_CATALOGOS_PRECIOS_DELETE";
+            public const string TemporadasCombo = "PROC_COMERCIAL_CATALOGOS_PRECIOS_TEMPORADAS_COMBO";
+            public const string Clasificacion = "PROC_COMERCIAL_CATALOGOS_PRECIOS_CLASIFICACION";
+            public const string ProductosFiltro = "PROC_COMERCIAL_CATALOGOS_PRECIOS_PRODUCTOS_FILTRO";
+            public const string Copiar = "PROC_COMERCIAL_CATALOGOS_PRECIOS_COPIAR";
+            public const string DetalleProductosCombo = "PROC_COMERCIAL_CATALOGOS_PRECIOS_DETALLE_PRODUCTOS_COMBO";
+            public const string ComboComponentes = "PROC_COMERCIAL_CATALOGOS_PRECIOS_COMBO_COMPONENTES";
+            public const string ResolverPrecio = "PROC_COMERCIAL_PRECIO_RESOLVER";
+            public const string ColeccionesCombo = "PROC_COMERCIAL_CATALOGOS_PRECIOS_COLECCIONES_COMBO";
         }
         public static class CatalogosPreciosDetalle
         {
@@ -271,6 +279,7 @@ public static class SP
         }
         public static class CatalogosPreciosDetalleCombo
         {
+            public const string PorCatalogo = "PROC_COMERCIAL_CATALOGOS_PRECIOS_DETALLE_COMBO_POR_CATALOGO";
             public const string Showall = "PROC_COMERCIAL_CATALOGOS_PRECIOS_DETALLE_COMBO_SHOWALL";
             public const string Showbyid = "PROC_COMERCIAL_CATALOGOS_PRECIOS_DETALLE_COMBO_SHOWBYID";
             public const string Showcombox = "PROC_COMERCIAL_CATALOGOS_PRECIOS_DETALLE_COMBO_SHOWCOMBOX";
@@ -742,16 +751,6 @@ public static class SP
             public const string Update = "PROC_COMERCIAL_TIPOS_PRECIO_UPDATE";
             public const string Delete = "PROC_COMERCIAL_TIPOS_PRECIO_DELETE";
         }
-        public static class TiposTransporte
-        {
-            public const string Showall = "PROC_COMERCIAL_TIPOS_TRANSPORTE_SHOWALL";
-            public const string Showbyid = "PROC_COMERCIAL_TIPOS_TRANSPORTE_SHOWBYID";
-            public const string Showcombox = "PROC_COMERCIAL_TIPOS_TRANSPORTE_SHOWCOMBOX";
-            public const string Search = "PROC_COMERCIAL_TIPOS_TRANSPORTE_SEARCH";
-            public const string Insert = "PROC_COMERCIAL_TIPOS_TRANSPORTE_INSERT";
-            public const string Update = "PROC_COMERCIAL_TIPOS_TRANSPORTE_UPDATE";
-            public const string Delete = "PROC_COMERCIAL_TIPOS_TRANSPORTE_DELETE";
-        }
         public static class TiposUnidadComercial
         {
             public const string Showall = "PROC_COMERCIAL_TIPOS_UNIDAD_COMERCIAL_SHOWALL";
@@ -761,6 +760,34 @@ public static class SP
             public const string Insert = "PROC_COMERCIAL_TIPOS_UNIDAD_COMERCIAL_INSERT";
             public const string Update = "PROC_COMERCIAL_TIPOS_UNIDAD_COMERCIAL_UPDATE";
             public const string Delete = "PROC_COMERCIAL_TIPOS_UNIDAD_COMERCIAL_DELETE";
+        }
+        public static class UnidadesComerciales
+        {
+            public const string Showall = "PROC_COMERCIAL_UNIDADES_COMERCIALES_SHOWALL";
+            public const string Showbyid = "PROC_COMERCIAL_UNIDADES_COMERCIALES_SHOWBYID";
+            public const string Showcombox = "PROC_COMERCIAL_UNIDADES_COMERCIALES_SHOWCOMBOX";
+            public const string Search = "PROC_COMERCIAL_UNIDADES_COMERCIALES_SEARCH";
+            public const string Insert = "PROC_COMERCIAL_UNIDADES_COMERCIALES_INSERT";
+            public const string Update = "PROC_COMERCIAL_UNIDADES_COMERCIALES_UPDATE";
+            public const string Delete = "PROC_COMERCIAL_UNIDADES_COMERCIALES_DELETE";
+            public const string PorZona = "PROC_COMERCIAL_UNIDADES_COMERCIALES_POR_ZONA";
+            public const string Ubicar = "PROC_COMERCIAL_UNIDADES_COMERCIALES_UBICAR";
+            public const string ZonaPlano = "PROC_COMERCIAL_UNIDADES_COMERCIALES_ZONA_PLANO";
+            public const string LockerShowbyid = "PROC_COMERCIAL_UNIDADES_COMERCIALES_LOCKER_SHOWBYID";
+            public const string CasillerosShow = "PROC_COMERCIAL_UNIDADES_COMERCIALES_SUB_UNIDADES_SHOW";
+            public const string CasillerosGenerar = "PROC_COMERCIAL_UNIDADES_COMERCIALES_SUB_UNIDADES_GENERAR";
+            public const string CasillerosQuitar = "PROC_COMERCIAL_UNIDADES_COMERCIALES_SUB_UNIDADES_QUITAR";
+            public const string SubUnidadUpdate = "PROC_COMERCIAL_UNIDADES_COMERCIALES_SUB_UNIDADES_UPDATE";
+        }
+        public static class TiposTransporte
+        {
+            public const string Showall = "PROC_COMERCIAL_TIPOS_TRANSPORTE_SHOWALL";
+            public const string Showbyid = "PROC_COMERCIAL_TIPOS_TRANSPORTE_SHOWBYID";
+            public const string Showcombox = "PROC_COMERCIAL_TIPOS_TRANSPORTE_SHOWCOMBOX";
+            public const string Search = "PROC_COMERCIAL_TIPOS_TRANSPORTE_SEARCH";
+            public const string Insert = "PROC_COMERCIAL_TIPOS_TRANSPORTE_INSERT";
+            public const string Update = "PROC_COMERCIAL_TIPOS_TRANSPORTE_UPDATE";
+            public const string Delete = "PROC_COMERCIAL_TIPOS_TRANSPORTE_DELETE";
         }
         public static class TiposUnidadNegocio
         {
@@ -781,16 +808,6 @@ public static class SP
             public const string Insert = "PROC_COMERCIAL_TIPOS_VALOR_CALCULO_INSERT";
             public const string Update = "PROC_COMERCIAL_TIPOS_VALOR_CALCULO_UPDATE";
             public const string Delete = "PROC_COMERCIAL_TIPOS_VALOR_CALCULO_DELETE";
-        }
-        public static class UnidadesComerciales
-        {
-            public const string Showall = "PROC_COMERCIAL_UNIDADES_COMERCIALES_SHOWALL";
-            public const string Showbyid = "PROC_COMERCIAL_UNIDADES_COMERCIALES_SHOWBYID";
-            public const string Showcombox = "PROC_COMERCIAL_UNIDADES_COMERCIALES_SHOWCOMBOX";
-            public const string Search = "PROC_COMERCIAL_UNIDADES_COMERCIALES_SEARCH";
-            public const string Insert = "PROC_COMERCIAL_UNIDADES_COMERCIALES_INSERT";
-            public const string Update = "PROC_COMERCIAL_UNIDADES_COMERCIALES_UPDATE";
-            public const string Delete = "PROC_COMERCIAL_UNIDADES_COMERCIALES_DELETE";
         }
         public static class UnidadesNegocio
         {
@@ -1557,6 +1574,15 @@ public static class SP
             public const string Insert = "PROC_ESTANDAR_TABLAS_TIPOS_ESTADO_INSERT";
             public const string Delete = "PROC_ESTANDAR_TABLAS_TIPOS_ESTADO_DELETE";
         }
+        public static class TablasTiposMotivo
+        {
+            public const string Showall = "PROC_ESTANDAR_TABLAS_TIPOS_MOTIVOS_SHOWALL";
+            public const string Showbyid = "PROC_ESTANDAR_TABLAS_TIPOS_MOTIVOS_SHOWBYID";
+            public const string Showcombox = "PROC_ESTANDAR_TABLAS_TIPOS_MOTIVOS_SHOWCOMBOX";
+            public const string Search = "PROC_ESTANDAR_TABLAS_TIPOS_MOTIVOS_SEARCH";
+            public const string Insert = "PROC_ESTANDAR_TABLAS_TIPOS_MOTIVOS_INSERT";
+            public const string Delete = "PROC_ESTANDAR_TABLAS_TIPOS_MOTIVOS_DELETE";
+        }
         public static class ClasesOperacion
         {
             public const string Showall = "PROC_ESTANDAR_CLASES_OPERACION_SHOWALL";
@@ -1587,6 +1613,13 @@ public static class SP
             public const string Showbyid = "PROC_ESTANDAR_CONFIGURACION_EMISION_ELECTRONICA_SHOWBYID";
             public const string Update = "PROC_ESTANDAR_CONFIGURACION_EMISION_ELECTRONICA_UPDATE";
         }
+        public static class ConfiguracionGeneralCombos
+        {
+            public const string Showall = "PROC_ESTANDAR_CONFIGURACION_GENERAL_COMBOS_SHOWALL";
+            public const string Insert = "PROC_ESTANDAR_CONFIGURACION_GENERAL_COMBOS_INSERT";
+            public const string Delete = "PROC_ESTANDAR_CONFIGURACION_GENERAL_COMBOS_DELETE";
+        }
+
         public static class ConfiguracionGeneral
         {
             public const string Showall = "PROC_ESTANDAR_CONFIGURACION_GENERAL_SHOWALL";
@@ -1600,6 +1633,12 @@ public static class SP
             /// Grupos de Producto) — el SP solo hace EXEC de los 3 _SHOWCOMBOX existentes,
             /// en ese orden, y Dapper los lee como 3 result sets con QueryMultipleAsync.</summary>
             public const string Loadcombos = "PROC_ESTANDAR_CONFIGURACION_GENERAL_LOADCOMBOS";
+        }
+        public static class GrillasLayout
+        {
+            public const string Listar = "PROC_ESTANDAR_GRILLAS_LAYOUT_LISTAR";
+            public const string Guardar = "PROC_ESTANDAR_GRILLAS_LAYOUT_GUARDAR";
+            public const string Restablecer = "PROC_ESTANDAR_GRILLAS_LAYOUT_RESTABLECER";
         }
         public static class ConfiguracionUsuario
         {

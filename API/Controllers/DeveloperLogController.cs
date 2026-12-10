@@ -103,7 +103,7 @@ public class DeveloperLogController : BaseController
             {
                 var info = new FileInfo(f);
                 int lineas = 0;
-                try { lineas = System.IO.File.ReadAllLines(f).Length; } catch { }
+                try { lineas = System.IO.File.ReadAllLines(f).Length; } catch (IOException ex) { _logger.LogDebug(ex, "No se pudo contar las líneas de {Archivo}", f); }
                 return new LogFileInfo
                 {
                     Nombre  = info.Name,

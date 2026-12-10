@@ -28,7 +28,9 @@ public class SubProcesosRepository : ISubProcesosRepository
     public async Task<IEnumerable<ComboboxItem>> ShowcomboxAsync(string COD_PROCESO)
     {
         using var conn = _db.CreateConnection();
-        return await ComboboxReader.LeerAsync(conn, SP.SCHEMAProduccion.SubProcesos.Showcombox, new { COD_PROCESO = COD_PROCESO });
+        // la clave de una sub proceso es COD_SUB_PROCESO (dentro de su proceso): la "primera COD_*" de la fila es COD_PROCESO y el combo mandaba ese valor
+        // como si fuera la sub proceso (el almacen se rechazaba por la FOREIGN KEY con SUB_PROCESOS)
+        return await ComboboxReader.LeerAsync(conn, SP.SCHEMAProduccion.SubProcesos.Showcombox, "COD_SUB_PROCESO", "DES_SUB_PROCESO", new { COD_PROCESO = COD_PROCESO });
     }
 
     public async Task<IEnumerable<SubProcesos>> SearchAsync(SubProcesosSearchDto dto)

@@ -24,6 +24,11 @@ public class PedidosComercialesDetalleController : BaseController
     public async Task<IActionResult> GetPorCabecera(string codClaseOperacion, string codTipoOperacion, decimal numPedidoComercial)
     { var r = await _service.GetAllAsync(codClaseOperacion, codTipoOperacion, numPedidoComercial); return r.Success ? Ok(r) : BadRequest(r); }
 
+    /// <summary>Precio congelado de las lineas del pedido: catalogo base y promociones aplicadas al tomarlas (numSecuencia opcional = una sola linea).</summary>
+    [HttpGet("precios-congelados/{codClaseOperacion}/{codTipoOperacion}/{numPedidoComercial}")]
+    public async Task<IActionResult> GetPreciosCongelados(string codClaseOperacion, string codTipoOperacion, decimal numPedidoComercial, [FromQuery] int? numSecuencia)
+    { var r = await _service.GetPreciosCongeladosAsync(codClaseOperacion, codTipoOperacion, numPedidoComercial, numSecuencia); return r.Success ? Ok(r) : BadRequest(r); }
+
     [HttpGet("{numPedidoComercial}/{numSecuencia}")]
     public async Task<IActionResult> GetById(decimal numPedidoComercial, int numSecuencia)
     { var r = await _service.GetByIdAsync(numPedidoComercial, numSecuencia); return r.Success ? Ok(r) : NotFound(r); }

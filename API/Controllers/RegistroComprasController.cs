@@ -23,6 +23,10 @@ public class RegistroComprasController : BaseController
 
     // ───────── cabecera ─────────
 
+    /// <summary>Los proveedores con comprobantes en la clase (para el filtro de proveedor de la lista).</summary>
+    [HttpGet("proveedores")]
+    public async Task<IActionResult> Proveedores([FromQuery] string codClaseOperacion) { var r = await _service.ProveedoresAsync(codClaseOperacion); return r.Success ? Ok(r) : BadRequest(r); }
+
     /// <summary>Lista los comprobantes de la clase (obligatoria) con los filtros opcionales.</summary>
     [HttpGet]
     public async Task<IActionResult> Search([FromQuery] RegistroCompraSearchDto dto)

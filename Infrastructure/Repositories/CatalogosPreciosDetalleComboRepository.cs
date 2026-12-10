@@ -13,10 +13,13 @@ public class CatalogosPreciosDetalleComboRepository : ICatalogosPreciosDetalleCo
     private readonly IDbConnectionFactory _db;
     public CatalogosPreciosDetalleComboRepository(IDbConnectionFactory db) => _db = db;
 
-    public async Task<IEnumerable<CatalogosPreciosDetalleCombo>> ShowallAsync()
+    public async Task<IEnumerable<CatalogosPreciosDetalleCombo>> ShowallAsync(int NUM_CATALOGO_PRECIOS, string? COD_PRODUCTO)
     {
         using var conn = _db.CreateConnection();
-        return await conn.QueryAsync<CatalogosPreciosDetalleCombo>(SP.SCHEMAComercial.CatalogosPreciosDetalleCombo.Showall, commandType: CommandType.StoredProcedure);
+        // sin producto: todos los componentes de todos los combos del catalogo
+        if (string.IsNullOrWhiteSpace(COD_PRODUCTO))
+            return await conn.QueryAsync<CatalogosPreciosDetalleCombo>(SP.SCHEMAComercial.CatalogosPreciosDetalleCombo.PorCatalogo, new { NUM_CATALOGO_PRECIOS }, commandType: CommandType.StoredProcedure);
+        return await conn.QueryAsync<CatalogosPreciosDetalleCombo>(SP.SCHEMAComercial.CatalogosPreciosDetalleCombo.Showall, new { NUM_CATALOGO_PRECIOS, COD_PRODUCTO }, commandType: CommandType.StoredProcedure);
     }
 
     public async Task<CatalogosPreciosDetalleCombo?> ShowbyidAsync(int NUM_CATALOGO_PRECIOS, string COD_PRODUCTO, string COD_PRODUCTO_COMBO)
@@ -47,6 +50,8 @@ public class CatalogosPreciosDetalleComboRepository : ICatalogosPreciosDetalleCo
         p.Add("COD_SKU_INTERMEDIARIO", dto.COD_SKU_INTERMEDIARIO);
         p.Add("DES_SKU_INTERMEDIARIO", dto.DES_SKU_INTERMEDIARIO);
         p.Add("PRE_UNITARIO", dto.PRE_UNITARIO);
+        p.Add("CAN_PRODUCTO_COMBO", dto.CAN_PRODUCTO_COMBO);
+        p.Add("FLG_CAMBIO", dto.FLG_CAMBIO);
         p.Add("COD_USUARIO_REGISTRO", codUsuario);
         p.Add("COD_ESTACION_REGISTRO", codEstacion);
 try
@@ -76,6 +81,8 @@ try
         p.Add("COD_SKU_INTERMEDIARIO", dto.COD_SKU_INTERMEDIARIO);
         p.Add("DES_SKU_INTERMEDIARIO", dto.DES_SKU_INTERMEDIARIO);
         p.Add("PRE_UNITARIO", dto.PRE_UNITARIO);
+        p.Add("CAN_PRODUCTO_COMBO", dto.CAN_PRODUCTO_COMBO);
+        p.Add("FLG_CAMBIO", dto.FLG_CAMBIO);
         p.Add("COD_USUARIO_REGISTRO", codUsuario);
         p.Add("COD_ESTACION_REGISTRO", codEstacion);
 try

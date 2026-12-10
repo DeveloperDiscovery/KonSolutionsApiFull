@@ -47,6 +47,16 @@ public class TiposPosRepository : ITiposPosRepository
         p.Add("FLG_VENTA_MENUDEO", dto.FLG_VENTA_MENUDEO ?? false);
         p.Add("FLG_PEDIDO_VENTA_RESTAURANTE", dto.FLG_PEDIDO_VENTA_RESTAURANTE ?? false);
         p.Add("FLG_PEDIDO_VENTA_POR_MAYOR", dto.FLG_PEDIDO_VENTA_POR_MAYOR ?? false);
+        p.Add("FLG_RETAIL", dto.FLG_RETAIL ?? false);
+        p.Add("FLG_SUPERMARKET", dto.FLG_SUPERMARKET ?? false);
+        p.Add("FLG_FARMACIA", dto.FLG_FARMACIA ?? false);
+        p.Add("FLG_HOTEL", dto.FLG_HOTEL ?? false);
+        p.Add("FLG_SAUNA", dto.FLG_SAUNA ?? false);
+        p.Add("FLG_PELUQUERIA", dto.FLG_PELUQUERIA ?? false);
+        p.Add("FLG_SERVICIOS", dto.FLG_SERVICIOS ?? false);
+        p.Add("FLG_RENTA", dto.FLG_RENTA ?? false);
+        p.Add("FLG_PANADERIA", dto.FLG_PANADERIA ?? false);
+        p.Add("FLG_AUTOSERVICIO", dto.FLG_AUTOSERVICIO ?? false);
         p.Add("COD_USUARIO_REGISTRO", codUsuario);
         p.Add("COD_ESTACION_REGISTRO", codEstacion);
 try
@@ -76,6 +86,16 @@ try
         p.Add("FLG_VENTA_MENUDEO", dto.FLG_VENTA_MENUDEO ?? false);
         p.Add("FLG_PEDIDO_VENTA_RESTAURANTE", dto.FLG_PEDIDO_VENTA_RESTAURANTE ?? false);
         p.Add("FLG_PEDIDO_VENTA_POR_MAYOR", dto.FLG_PEDIDO_VENTA_POR_MAYOR ?? false);
+        p.Add("FLG_RETAIL", dto.FLG_RETAIL ?? false);
+        p.Add("FLG_SUPERMARKET", dto.FLG_SUPERMARKET ?? false);
+        p.Add("FLG_FARMACIA", dto.FLG_FARMACIA ?? false);
+        p.Add("FLG_HOTEL", dto.FLG_HOTEL ?? false);
+        p.Add("FLG_SAUNA", dto.FLG_SAUNA ?? false);
+        p.Add("FLG_PELUQUERIA", dto.FLG_PELUQUERIA ?? false);
+        p.Add("FLG_SERVICIOS", dto.FLG_SERVICIOS ?? false);
+        p.Add("FLG_RENTA", dto.FLG_RENTA ?? false);
+        p.Add("FLG_PANADERIA", dto.FLG_PANADERIA ?? false);
+        p.Add("FLG_AUTOSERVICIO", dto.FLG_AUTOSERVICIO ?? false);
         p.Add("COD_USUARIO_REGISTRO", codUsuario);
         p.Add("COD_ESTACION_REGISTRO", codEstacion);
 try

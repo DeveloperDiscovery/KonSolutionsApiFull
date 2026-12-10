@@ -90,7 +90,7 @@ public class GraphCorreo : IGraphCorreo
                 if (e.TryGetProperty("message", out var m)) return m.GetString() ?? txt;
             }
         }
-        catch (JsonException) { }
+        catch (JsonException) { /* el cuerpo no es JSON: se devuelve el texto tal cual */ }
         return txt.Length > 300 ? txt[..300] : txt;
     }
 

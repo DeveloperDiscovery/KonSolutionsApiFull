@@ -32,6 +32,13 @@ public class SubFamiliasProducto
     public string DES_BACKCOLOR { get; set; } = string.Empty;
     public string DES_ESTADO { get; set; } = string.Empty;
     public string DES_FORECOLOR { get; set; } = string.Empty;
+    /// <summary>Imagen propia (pantalla de pedidos / POS).</summary>
+    public byte[]? IMG_PICTURE { get; set; }
+    /// <summary>Tiene imagen (las listas no traen la imagen).</summary>
+    public bool FLG_IMAGEN { get; set; }
+    /// <summary>Colores PROPIOS (los de arriba son los del estado).</summary>
+    public string? DES_BACKCOLOR_SUB_FAMILIA { get; set; }
+    public string? DES_FORECOLOR_SUB_FAMILIA { get; set; }
     public string DES_FAMILIA_PRODUCTO { get; set; } = string.Empty;
     public string DES_TIPO_PRODUCTO { get; set; } = string.Empty;
     public string? DES_CUBSO { get; set; }
@@ -67,6 +74,9 @@ public class SubFamiliasProductoInsertDto
     public int? COD_ESTADO { get; set; }
     public string COD_USUARIO_REGISTRO { get; set; } = string.Empty;
     public string COD_ESTACION_REGISTRO { get; set; } = string.Empty;
+    public byte[]? IMG_PICTURE { get; set; }
+    public string? DES_BACKCOLOR { get; set; }
+    public string? DES_FORECOLOR { get; set; }
 }
 
 public class SubFamiliasProductoUpdateDto
@@ -81,6 +91,9 @@ public class SubFamiliasProductoUpdateDto
     public int? COD_ESTADO { get; set; }
     public string COD_USUARIO_REGISTRO { get; set; } = string.Empty;
     public string COD_ESTACION_REGISTRO { get; set; } = string.Empty;
+    public byte[]? IMG_PICTURE { get; set; }
+    public string? DES_BACKCOLOR { get; set; }
+    public string? DES_FORECOLOR { get; set; }
 }
 
 public class SubFamiliasProductoSearchDto

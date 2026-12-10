@@ -7,6 +7,7 @@ public class SubCanalesVenta
     public int? NUM_UNIDAD_NEGOCIO { get; set; }
     public int? NUM_CANAL_VENTA { get; set; }
     public int? NUM_SUB_CANAL_VENTA { get; set; }
+    public string? DES_SUB_CANAL_VENTA { get; set; }
     public bool? FLG_PRODUCTO { get; set; }
     public bool? FLG_COMBO { get; set; }
     public int? COD_TIPO_ESTADO { get; set; }
@@ -28,6 +29,7 @@ public class SubCanalesVentaInsertDto
     public int? NUM_UNIDAD_NEGOCIO { get; set; }
     public int? NUM_CANAL_VENTA { get; set; }
     public int? NUM_SUB_CANAL_VENTA { get; set; }
+    public string? DES_SUB_CANAL_VENTA { get; set; }
     public bool? FLG_PRODUCTO { get; set; }
     public bool? FLG_COMBO { get; set; }
     public int? COD_TIPO_ESTADO { get; set; }
@@ -41,6 +43,7 @@ public class SubCanalesVentaUpdateDto
     public int? NUM_UNIDAD_NEGOCIO { get; set; }
     public int? NUM_CANAL_VENTA { get; set; }
     public int? NUM_SUB_CANAL_VENTA { get; set; }
+    public string? DES_SUB_CANAL_VENTA { get; set; }
     public bool? FLG_PRODUCTO { get; set; }
     public bool? FLG_COMBO { get; set; }
     public int? COD_TIPO_ESTADO { get; set; }

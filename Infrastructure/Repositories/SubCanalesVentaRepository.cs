@@ -44,6 +44,7 @@ public class SubCanalesVentaRepository : ISubCanalesVentaRepository
         p.Add("NUM_UNIDAD_NEGOCIO", dto.NUM_UNIDAD_NEGOCIO);
         p.Add("NUM_CANAL_VENTA", dto.NUM_CANAL_VENTA);
         p.Add("NUM_SUB_CANAL_VENTA", dto.NUM_SUB_CANAL_VENTA);
+        p.Add("DES_SUB_CANAL_VENTA", string.IsNullOrWhiteSpace(dto.DES_SUB_CANAL_VENTA) ? null : dto.DES_SUB_CANAL_VENTA.Trim());
         p.Add("FLG_PRODUCTO", dto.FLG_PRODUCTO ?? false);
         p.Add("FLG_COMBO", dto.FLG_COMBO ?? false);
         p.Add("COD_TIPO_ESTADO", dto.COD_TIPO_ESTADO);
@@ -74,6 +75,7 @@ try
         p.Add("NUM_UNIDAD_NEGOCIO", dto.NUM_UNIDAD_NEGOCIO);
         p.Add("NUM_CANAL_VENTA", dto.NUM_CANAL_VENTA);
         p.Add("NUM_SUB_CANAL_VENTA", dto.NUM_SUB_CANAL_VENTA);
+        p.Add("DES_SUB_CANAL_VENTA", string.IsNullOrWhiteSpace(dto.DES_SUB_CANAL_VENTA) ? null : dto.DES_SUB_CANAL_VENTA.Trim());
         p.Add("FLG_PRODUCTO", dto.FLG_PRODUCTO ?? false);
         p.Add("FLG_COMBO", dto.FLG_COMBO ?? false);
         p.Add("COD_TIPO_ESTADO", dto.COD_TIPO_ESTADO);

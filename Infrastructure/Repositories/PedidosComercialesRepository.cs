@@ -61,6 +61,8 @@ public class PedidosComercialesRepository : IPedidosComercialesRepository
         p.Add("COD_MONEDA", dto.COD_MONEDA);
         p.Add("FAC_TIPO_CAMBIO", dto.FAC_TIPO_CAMBIO);
         p.Add("NUM_UNIDAD_COMERCIAL", dto.NUM_UNIDAD_COMERCIAL);
+        p.Add("COD_SUB_UNIDAD_COMERCIAL", dto.COD_SUB_UNIDAD_COMERCIAL);
+        p.Add("COD_UNIDAD_COMERCIAL", dto.COD_UNIDAD_COMERCIAL);
         p.Add("NUM_SECUENCIA_DIRECCION", dto.NUM_SECUENCIA_DIRECCION);
         p.Add("COD_CENTRO_COSTO_SOLICITANTE", dto.COD_CENTRO_COSTO_SOLICITANTE);
         p.Add("COD_CENTRO_COSTO_DESTINO", dto.COD_CENTRO_COSTO_DESTINO);
@@ -124,6 +126,8 @@ public class PedidosComercialesRepository : IPedidosComercialesRepository
         p.Add("COD_MONEDA", dto.COD_MONEDA);
         p.Add("FAC_TIPO_CAMBIO", dto.FAC_TIPO_CAMBIO);
         p.Add("NUM_UNIDAD_COMERCIAL", dto.NUM_UNIDAD_COMERCIAL);
+        p.Add("COD_SUB_UNIDAD_COMERCIAL", dto.COD_SUB_UNIDAD_COMERCIAL);
+        p.Add("COD_UNIDAD_COMERCIAL", dto.COD_UNIDAD_COMERCIAL);
         p.Add("NUM_SECUENCIA_DIRECCION", dto.NUM_SECUENCIA_DIRECCION);
         p.Add("COD_CENTRO_COSTO_SOLICITANTE", dto.COD_CENTRO_COSTO_SOLICITANTE);
         p.Add("COD_CENTRO_COSTO_DESTINO", dto.COD_CENTRO_COSTO_DESTINO);

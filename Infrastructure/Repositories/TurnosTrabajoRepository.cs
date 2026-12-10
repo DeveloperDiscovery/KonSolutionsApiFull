@@ -27,8 +27,9 @@ public class TurnosTrabajoRepository : ITurnosTrabajoRepository
 
     public async Task<IEnumerable<ComboboxItem>> ShowcomboxAsync()
     {
-        using var conn = _db.CreateConnection();
-        return await ComboboxReader.LeerAsync(conn, SP.SCHEMAEstandar.TurnosTrabajo.Showcombox);
+        // se arma desde la lista (COD_TURNO / DES_TURNO): no depende de las columnas que devuelva el SP del combo
+        var todos = await ShowallAsync();
+        return todos.Select(t => new ComboboxItem { Id = t.COD_TURNO, Texto = t.HOR_INICIO.HasValue && t.HOR_FINAL.HasValue ? $"{t.DES_TURNO} ({t.HOR_INICIO.Value:hh\\:mm} - {t.HOR_FINAL.Value:hh\\:mm})" : t.DES_TURNO }).ToList();
     }
 
     public async Task<IEnumerable<TurnosTrabajo>> SearchAsync(TurnosTrabajoSearchDto dto)

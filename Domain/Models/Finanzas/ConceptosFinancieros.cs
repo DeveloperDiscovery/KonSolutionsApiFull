@@ -1,72 +1,36 @@
+using System;
 using System.ComponentModel.DataAnnotations;
+
 namespace KonSolutionsApi.Domain.Models.Finanzas;
 
-/// <summary>Entidad CONCEPTOS_FINANCIEROS - tipos equivalentes a la BD.</summary>
-public class ConceptosFinancieros
+// ===== Tipos de conceptos financieros y conceptos financieros (script 363): módulo padre-hijo como Tipos de Estados y Estados =====
+public class TipoConceptoFinanciero
 {
-    public string COD_TIPO_CONCEPTO_FINANCIERO { get; set; } = string.Empty;
-    public string COD_CONCEPTO_FINANCIERO { get; set; } = string.Empty;
-    public string DES_CONCEPTO_FINANCIERO { get; set; } = string.Empty;
-    public string COD_CLASE_OPERACION { get; set; } = string.Empty;
-    public string COD_TIPO_OPERACION { get; set; } = string.Empty;
-    public string COD_CUENTA_CONTABLE { get; set; } = string.Empty;
-    public string COD_CENTRO_COSTO { get; set; } = string.Empty;
-    public string COD_PRODUCTO_GASTO { get; set; } = string.Empty;
-    public decimal? NUM_REGISTRO { get; set; }
-    public int? COD_TIPO_ESTADO { get; set; }
-    public int? COD_ESTADO { get; set; }
-    public string COD_USUARIO_REGISTRO { get; set; } = string.Empty;
-    public string COD_ESTACION_REGISTRO { get; set; } = string.Empty;
-    public DateTime? FEC_REGISTRO { get; set; }
-    public string COD_USUARIO_ACTUALIZACION { get; set; } = string.Empty;
-    public string COD_ESTACION_ACTUALIZACION { get; set; } = string.Empty;
-    public DateTime? FEC_ACTUALIZACION { get; set; }
-    public string DES_CENTRO_COSTO { get; set; } = string.Empty;
-    public string DES_CUENTA_CONTABLE { get; set; } = string.Empty;
-    public string DES_BACKCOLOR { get; set; } = string.Empty;
-    public string DES_ESTADO { get; set; } = string.Empty;
-    public string DES_FORECOLOR { get; set; } = string.Empty;
-    public string DES_DETALLADA { get; set; } = string.Empty;
-    public string DES_PRODUCTO { get; set; } = string.Empty;
-    public string DES_TIPO_CONCEPTO_FINANCIERO { get; set; } = string.Empty;
-    public string COD_PRODUCTO { get; set; } = string.Empty;
+    public string COD_TIPO_CONCEPTO_FINANCIERO { get; set; } = ""; public string? DES_TIPO_CONCEPTO_FINANCIERO { get; set; }
+    /// <summary>Cuántos conceptos tiene el tipo.</summary>
+    public int CONCEPTOS { get; set; }
+    public string? COD_USUARIO_REGISTRO { get; set; } public string? COD_ESTACION_REGISTRO { get; set; } public DateTime? FEC_REGISTRO { get; set; }
+    public string? COD_USUARIO_ACTUALIZACION { get; set; } public string? COD_ESTACION_ACTUALIZACION { get; set; } public DateTime? FEC_ACTUALIZACION { get; set; }
 }
-
-public class ConceptosFinancierosInsertDto
+public class TipoConceptoFinancieroDto
 {
-    [Required] public string COD_TIPO_CONCEPTO_FINANCIERO { get; set; } = string.Empty;
-    [Required] public string COD_CONCEPTO_FINANCIERO { get; set; } = string.Empty;
-    [Required] public string DES_CONCEPTO_FINANCIERO { get; set; } = string.Empty;
-    [Required] public string COD_CLASE_OPERACION { get; set; } = string.Empty;
-    [Required] public string COD_TIPO_OPERACION { get; set; } = string.Empty;
-    [Required] public string COD_CUENTA_CONTABLE { get; set; } = string.Empty;
-    [Required] public string COD_CENTRO_COSTO { get; set; } = string.Empty;
-    [Required] public string COD_PRODUCTO_GASTO { get; set; } = string.Empty;
-    public decimal? NUM_REGISTRO { get; set; }
-    public int? COD_TIPO_ESTADO { get; set; }
-    public int? COD_ESTADO { get; set; }
-    public string COD_USUARIO_REGISTRO { get; set; } = string.Empty;
-    public string COD_ESTACION_REGISTRO { get; set; } = string.Empty;
+    [Required, StringLength(3)] public string COD_TIPO_CONCEPTO_FINANCIERO { get; set; } = "";
+    [Required, StringLength(50)] public string DES_TIPO_CONCEPTO_FINANCIERO { get; set; } = "";
 }
-
-public class ConceptosFinancierosUpdateDto
+/// <summary>Un concepto financiero de un tipo: con la clase y el tipo de operación (el comprobante de la rendición entra al Registro de Compras con ellos), la cuenta contable, el centro de costo y el producto de gasto.</summary>
+public class ConceptoFinanciero
 {
-    [Required] public string COD_TIPO_CONCEPTO_FINANCIERO { get; set; } = string.Empty;
-    [Required] public string COD_CONCEPTO_FINANCIERO { get; set; } = string.Empty;
-    [Required] public string DES_CONCEPTO_FINANCIERO { get; set; } = string.Empty;
-    [Required] public string COD_CLASE_OPERACION { get; set; } = string.Empty;
-    [Required] public string COD_TIPO_OPERACION { get; set; } = string.Empty;
-    [Required] public string COD_CUENTA_CONTABLE { get; set; } = string.Empty;
-    [Required] public string COD_CENTRO_COSTO { get; set; } = string.Empty;
-    [Required] public string COD_PRODUCTO_GASTO { get; set; } = string.Empty;
-    public decimal? NUM_REGISTRO { get; set; }
-    public int? COD_TIPO_ESTADO { get; set; }
-    public int? COD_ESTADO { get; set; }
-    public string COD_USUARIO_REGISTRO { get; set; } = string.Empty;
-    public string COD_ESTACION_REGISTRO { get; set; } = string.Empty;
+    public string COD_TIPO_CONCEPTO_FINANCIERO { get; set; } = ""; public string COD_CONCEPTO_FINANCIERO { get; set; } = ""; public string? DES_CONCEPTO_FINANCIERO { get; set; }
+    public string? COD_CLASE_OPERACION { get; set; } public string? COD_TIPO_OPERACION { get; set; } public string? DES_TIPO_OPERACION { get; set; }
+    public string? COD_CUENTA_CONTABLE { get; set; } public string? COD_CENTRO_COSTO { get; set; } public string? COD_PRODUCTO_GASTO { get; set; } public decimal? VAL_TOPE_SIN_COMPROBANTE { get; set; } public short? NUM_ORDEN { get; set; } public bool FLG_POS { get; set; }
+    public int? COD_TIPO_ESTADO { get; set; } public int? COD_ESTADO { get; set; } public string? COD_ESTADO_ALIAS { get; set; } public string? DES_ESTADO { get; set; } public string? DES_BACKCOLOR { get; set; } public string? DES_FORECOLOR { get; set; }
+    public string? COD_USUARIO_REGISTRO { get; set; } public string? COD_ESTACION_REGISTRO { get; set; } public DateTime? FEC_REGISTRO { get; set; }
+    public string? COD_USUARIO_ACTUALIZACION { get; set; } public string? COD_ESTACION_ACTUALIZACION { get; set; } public DateTime? FEC_ACTUALIZACION { get; set; }
 }
-
-public class ConceptosFinancierosSearchDto
+public class ConceptoFinancieroDto
 {
-    public string? Search { get; set; }
+    [Required, StringLength(3)] public string COD_TIPO_CONCEPTO_FINANCIERO { get; set; } = ""; [Required, StringLength(3)] public string COD_CONCEPTO_FINANCIERO { get; set; } = "";
+    [Required, StringLength(50)] public string DES_CONCEPTO_FINANCIERO { get; set; } = "";
+    public string? COD_CLASE_OPERACION { get; set; } public string? COD_TIPO_OPERACION { get; set; } public string? COD_CUENTA_CONTABLE { get; set; } public string? COD_CENTRO_COSTO { get; set; } public string? COD_PRODUCTO_GASTO { get; set; } public decimal? VAL_TOPE_SIN_COMPROBANTE { get; set; } public short? NUM_ORDEN { get; set; } public bool FLG_POS { get; set; }
+    public int? COD_TIPO_ESTADO { get; set; } public int? COD_ESTADO { get; set; }
 }

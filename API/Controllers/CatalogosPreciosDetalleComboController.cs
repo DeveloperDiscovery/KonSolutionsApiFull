@@ -8,15 +8,16 @@ namespace KonSolutionsApi.API.Controllers;
 
 [Authorize]
 [Route("api/v1/comercial/catalogos-precios-detalle-combo")]
-[ExigePermiso("COMERCIAL.CATALOGOS_PRECIOS_DETALLE_COMBO")]
+[ExigePermiso("COMERCIAL.CATALOGOS_PRECIOS")]   // el detalle va con el permiso del catalogo: no tiene opcion de menu propia
 public class CatalogosPreciosDetalleComboController : BaseController
 {
     private readonly ICatalogosPreciosDetalleComboService _service;
     public CatalogosPreciosDetalleComboController(ICatalogosPreciosDetalleComboService service) => _service = service;
 
+    /// <summary>Componentes (con su precio) de un producto combo de un catalogo.</summary>
     [HttpGet]
-    public async Task<IActionResult> GetAll()
-    { var r = await _service.GetAllAsync(); return r.Success ? Ok(r) : BadRequest(r); }
+    public async Task<IActionResult> GetAll([FromQuery] int numCatalogoPrecios, [FromQuery] string? codProducto = null)
+    { var r = await _service.GetAllAsync(numCatalogoPrecios, codProducto); return r.Success ? Ok(r) : BadRequest(r); }
 
     [HttpGet("{NUM_CATALOGO_PRECIOS}/{COD_PRODUCTO}/{COD_PRODUCTO_COMBO}")]
     public async Task<IActionResult> GetById(int NUM_CATALOGO_PRECIOS, string COD_PRODUCTO, string COD_PRODUCTO_COMBO)

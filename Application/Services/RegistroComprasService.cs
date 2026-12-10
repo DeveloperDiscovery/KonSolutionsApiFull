@@ -37,6 +37,8 @@ public class RegistroComprasService : IRegistroComprasService
               return ApiResponse<WriteResult>.Fail(ex.Message); }
     }
 
+    public Task<ApiResponse<IEnumerable<ComboboxItem>>> ProveedoresAsync(string codClaseOperacion) => Lista(() => _repo.ProveedoresAsync(codClaseOperacion), nameof(ProveedoresAsync));
+
     // ───────── cabecera ─────────
 
     public Task<ApiResponse<IEnumerable<RegistroCompra>>> SearchAsync(RegistroCompraSearchDto dto)

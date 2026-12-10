@@ -20,6 +20,14 @@ public class PedidosComercialesDetalleService : IPedidosComercialesDetalleServic
               return ApiResponse<IEnumerable<PedidosComercialesDetalle>>.Fail(ex.Message); }
     }
 
+    public async Task<ApiResponse<IEnumerable<PedidosComercialesDetallePrecio>>> GetPreciosCongeladosAsync(string codClaseOperacion, string codTipoOperacion, decimal numPedidoComercial, int? numSecuencia)
+    {
+        try { var d = (await _repo.PreciosCongeladosAsync(codClaseOperacion, codTipoOperacion, numPedidoComercial, numSecuencia)).ToList();
+              return ApiResponse<IEnumerable<PedidosComercialesDetallePrecio>>.Ok(d, total: d.Count); }
+        catch (Exception ex) { _log.LogError(ex, Programa, Clase, nameof(GetPreciosCongeladosAsync));
+              return ApiResponse<IEnumerable<PedidosComercialesDetallePrecio>>.Fail(ex.Message); }
+    }
+
     public async Task<ApiResponse<PedidosComercialesDetalle>> GetByIdAsync(decimal numPedidoComercial, int numSecuencia)
     {
         try { var d = await _repo.ShowbyidAsync(numPedidoComercial, numSecuencia);

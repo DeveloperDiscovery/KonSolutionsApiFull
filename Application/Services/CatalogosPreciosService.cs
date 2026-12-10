@@ -28,6 +28,63 @@ public class CatalogosPreciosService : ICatalogosPreciosService
               return ApiResponse<CatalogosPrecios>.Fail(ex.Message); }
     }
 
+    public async Task<ApiResponse<IEnumerable<ComboboxItem>>> GetTemporadasComboAsync(decimal? codEntidad)
+    {
+        try { return ApiResponse<IEnumerable<ComboboxItem>>.Ok(await _repo.TemporadasComboAsync(codEntidad)); }
+        catch (Exception ex) { _log.LogError(ex, Programa, Clase, nameof(GetTemporadasComboAsync));
+              return ApiResponse<IEnumerable<ComboboxItem>>.Fail(ex.Message); }
+    }
+
+    public async Task<ApiResponse<IEnumerable<ComboboxItem>>> GetColeccionesComboAsync(short numTemporada, decimal? codEntidad)
+    {
+        try { return ApiResponse<IEnumerable<ComboboxItem>>.Ok(await _repo.ColeccionesComboAsync(numTemporada, codEntidad)); }
+        catch (Exception ex) { _log.LogError(ex, Programa, Clase, nameof(GetColeccionesComboAsync));
+              return ApiResponse<IEnumerable<ComboboxItem>>.Fail(ex.Message); }
+    }
+
+    public async Task<ApiResponse<IEnumerable<CatalogoClasificacion>>> GetClasificacionAsync()
+    {
+        try { var d = (await _repo.ClasificacionAsync()).ToList(); return ApiResponse<IEnumerable<CatalogoClasificacion>>.Ok(d, total: d.Count); }
+        catch (Exception ex) { _log.LogError(ex, Programa, Clase, nameof(GetClasificacionAsync));
+              return ApiResponse<IEnumerable<CatalogoClasificacion>>.Fail(ex.Message); }
+    }
+
+    public async Task<ApiResponse<IEnumerable<CatalogoProductoFiltro>>> GetProductosFiltroAsync(int numCatalogo, string? grupo, string? familia, string? subFamilia, string? tipoProducto, string? search)
+    {
+        try { var d = (await _repo.ProductosFiltroAsync(numCatalogo, grupo, familia, subFamilia, tipoProducto, search)).ToList(); return ApiResponse<IEnumerable<CatalogoProductoFiltro>>.Ok(d, total: d.Count); }
+        catch (Exception ex) { _log.LogError(ex, Programa, Clase, nameof(GetProductosFiltroAsync));
+              return ApiResponse<IEnumerable<CatalogoProductoFiltro>>.Fail(ex.Message); }
+    }
+
+    public async Task<ApiResponse<WriteResult>> CopiarAsync(int numOrigen, CatalogoCopiarDto dto, string codUsuario, string codEstacion)
+    {
+        try { var r = await _repo.CopiarAsync(numOrigen, dto, codUsuario, codEstacion);
+              return ApiResponse<WriteResult>.FromWriteResult(r, "Catálogo copiado."); }
+        catch (Exception ex) { _log.LogError(ex, Programa, Clase, nameof(CopiarAsync));
+              return ApiResponse<WriteResult>.Fail(ex.Message); }
+    }
+
+    public async Task<ApiResponse<IEnumerable<string>>> GetProductosComboAsync(int numCatalogo)
+    {
+        try { var d = (await _repo.ProductosComboAsync(numCatalogo)).ToList(); return ApiResponse<IEnumerable<string>>.Ok(d, total: d.Count); }
+        catch (Exception ex) { _log.LogError(ex, Programa, Clase, nameof(GetProductosComboAsync));
+              return ApiResponse<IEnumerable<string>>.Fail(ex.Message); }
+    }
+
+    public async Task<ApiResponse<IEnumerable<CatalogoComboComponente>>> GetComboComponentesAsync(string codProducto)
+    {
+        try { var d = (await _repo.ComboComponentesAsync(codProducto)).ToList(); return ApiResponse<IEnumerable<CatalogoComboComponente>>.Ok(d, total: d.Count); }
+        catch (Exception ex) { _log.LogError(ex, Programa, Clase, nameof(GetComboComponentesAsync));
+              return ApiResponse<IEnumerable<CatalogoComboComponente>>.Fail(ex.Message); }
+    }
+
+    public async Task<ApiResponse<PrecioResuelto>> ResolverPrecioAsync(PrecioResolverDto dto)
+    {
+        try { return ApiResponse<PrecioResuelto>.Ok(await _repo.ResolverPrecioAsync(dto)); }
+        catch (Exception ex) { _log.LogError(ex, Programa, Clase, nameof(ResolverPrecioAsync));
+              return ApiResponse<PrecioResuelto>.Fail(ex.Message); }
+    }
+
     public async Task<ApiResponse<IEnumerable<ComboboxItem>>> GetComboboxAsync()
     {
         try { return ApiResponse<IEnumerable<ComboboxItem>>.Ok(await _repo.ShowcomboxAsync()); }

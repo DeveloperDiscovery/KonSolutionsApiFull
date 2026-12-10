@@ -17,6 +17,7 @@ public class Procesos
     public bool? FLG_EMBALAJE_FINAL { get; set; }
     public bool? FLG_CONTROL_CALIDAD { get; set; }
     public bool? FLG_PROCESO_MANTENIMIENTO { get; set; }
+    public bool? FLG_ORDEN_PRODUCCION_UNIDAD_INDIVISIBLE { get; set; }
     public string COD_TIPO_MERMA { get; set; } = string.Empty;
     public int? VAL_ULTIMO_CORRELATIVO { get; set; }
     public byte[]? IMG_ICONO { get; set; }
@@ -50,6 +51,7 @@ public class ProcesosInsertDto
     public bool? FLG_EMBALAJE_FINAL { get; set; }
     public bool? FLG_CONTROL_CALIDAD { get; set; }
     public bool? FLG_PROCESO_MANTENIMIENTO { get; set; }
+    public bool? FLG_ORDEN_PRODUCCION_UNIDAD_INDIVISIBLE { get; set; }
     public string? COD_TIPO_MERMA { get; set; }
     public int? VAL_ULTIMO_CORRELATIVO { get; set; }
     public byte[]? IMG_ICONO { get; set; }
@@ -74,6 +76,7 @@ public class ProcesosUpdateDto
     public bool? FLG_EMBALAJE_FINAL { get; set; }
     public bool? FLG_CONTROL_CALIDAD { get; set; }
     public bool? FLG_PROCESO_MANTENIMIENTO { get; set; }
+    public bool? FLG_ORDEN_PRODUCCION_UNIDAD_INDIVISIBLE { get; set; }
     public string? COD_TIPO_MERMA { get; set; }
     public int? VAL_ULTIMO_CORRELATIVO { get; set; }
     public byte[]? IMG_ICONO { get; set; }

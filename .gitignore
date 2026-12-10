@@ -363,6 +363,3 @@ MigrationBackup/
 FodyWeavers.xsd
 ## Salida del depurador de Visual Studio (se regenera en cada sesión)
 Resultados-Depurar.txt
-
-# Datos biometricos locales (descriptores faciales de usuarios): no se suben
-face-data/*.json

@@ -44,6 +44,8 @@ public class TiposUnidadNegocioRepository : ITiposUnidadNegocioRepository
         p.Add("COD_TIPO_UNIDAD_NEGOCIO", dto.COD_TIPO_UNIDAD_NEGOCIO);
         p.Add("DES_TIPO_UNIDAD_NEGOCIO", dto.DES_TIPO_UNIDAD_NEGOCIO);
         p.Add("IMG_PICTURE", dto.IMG_PICTURE, System.Data.DbType.Binary);
+        p.Add("COD_TIPO_ESTADO", dto.COD_TIPO_ESTADO);
+        p.Add("COD_ESTADO", dto.COD_ESTADO);
         p.Add("COD_USUARIO_REGISTRO", codUsuario);
         p.Add("COD_ESTACION_REGISTRO", codEstacion);
 try
@@ -70,6 +72,8 @@ try
         p.Add("COD_TIPO_UNIDAD_NEGOCIO", dto.COD_TIPO_UNIDAD_NEGOCIO);
         p.Add("DES_TIPO_UNIDAD_NEGOCIO", dto.DES_TIPO_UNIDAD_NEGOCIO);
         p.Add("IMG_PICTURE", dto.IMG_PICTURE, System.Data.DbType.Binary);
+        p.Add("COD_TIPO_ESTADO", dto.COD_TIPO_ESTADO);
+        p.Add("COD_ESTADO", dto.COD_ESTADO);
         p.Add("COD_USUARIO_REGISTRO", codUsuario);
         p.Add("COD_ESTACION_REGISTRO", codEstacion);
 try
