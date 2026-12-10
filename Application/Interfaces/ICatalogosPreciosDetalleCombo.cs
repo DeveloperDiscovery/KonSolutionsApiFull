@@ -5,7 +5,7 @@ namespace KonSolutionsApi.Application.Interfaces;
 
 public interface ICatalogosPreciosDetalleComboRepository
 {
-    Task<IEnumerable<CatalogosPreciosDetalleCombo>> ShowallAsync();
+    Task<IEnumerable<CatalogosPreciosDetalleCombo>> ShowallAsync(int NUM_CATALOGO_PRECIOS, string? COD_PRODUCTO);
     Task<CatalogosPreciosDetalleCombo?> ShowbyidAsync(int NUM_CATALOGO_PRECIOS, string COD_PRODUCTO, string COD_PRODUCTO_COMBO);
     Task<IEnumerable<ComboboxItem>> ShowcomboxAsync();
     Task<IEnumerable<CatalogosPreciosDetalleCombo>> SearchAsync(CatalogosPreciosDetalleComboSearchDto dto);
@@ -16,7 +16,7 @@ public interface ICatalogosPreciosDetalleComboRepository
 
 public interface ICatalogosPreciosDetalleComboService
 {
-    Task<ApiResponse<IEnumerable<CatalogosPreciosDetalleCombo>>> GetAllAsync();
+    Task<ApiResponse<IEnumerable<CatalogosPreciosDetalleCombo>>> GetAllAsync(int NUM_CATALOGO_PRECIOS, string? COD_PRODUCTO);
     Task<ApiResponse<CatalogosPreciosDetalleCombo>> GetByIdAsync(int NUM_CATALOGO_PRECIOS, string COD_PRODUCTO, string COD_PRODUCTO_COMBO);
     Task<ApiResponse<IEnumerable<ComboboxItem>>> GetComboboxAsync();
     Task<ApiResponse<IEnumerable<CatalogosPreciosDetalleCombo>>> SearchAsync(CatalogosPreciosDetalleComboSearchDto dto);

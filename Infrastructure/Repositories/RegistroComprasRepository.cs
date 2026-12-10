@@ -37,8 +37,18 @@ public class RegistroComprasRepository : IRegistroComprasRepository
         p.Add("COD_ESTADO_ALIAS_CONCILIACION", Nulo(dto.COD_ESTADO_ALIAS_CONCILIACION));
         p.Add("FEC_DESDE", dto.FEC_DESDE?.Date, DbType.Date);
         p.Add("FEC_HASTA", dto.FEC_HASTA?.Date, DbType.Date);
+        p.Add("COD_ESTADO_ALIAS", Nulo(dto.COD_ESTADO_ALIAS));
+        p.Add("COD_TIPO_FECHA", Nulo(dto.COD_TIPO_FECHA));
         p.Add("NUM_FILAS", dto.NUM_FILAS ?? 1000);
         return await conn.QueryAsync<RegistroCompra>(SP.SCHEMAFinanzas.RegistroCompras.Search, p, commandType: CommandType.StoredProcedure);
+    }
+
+    /// <summary>Los proveedores que tienen comprobantes en la clase (para el filtro de la lista): codigo y nombre con su RUC.</summary>
+    public async Task<IEnumerable<ComboboxItem>> ProveedoresAsync(string codClaseOperacion)
+    {
+        using var conn = _db.CreateConnection();
+        return await conn.QueryAsync<ComboboxItem>(@"SELECT DISTINCT Id = CAST(E.COD_ENTIDAD AS NVARCHAR(30)), Texto = ISNULL(NULLIF(E.DES_NOMBRE_COMPLETO, N''), E.DES_COMERCIAL) + ISNULL(N' · ' + E.NUM_DOCUMENTO_IDENTIDAD, N'')
+            FROM FINANZAS.COMPROBANTES_PAGO A JOIN ESTANDAR.ENTIDADES E ON E.COD_ENTIDAD = A.COD_ENTIDAD WHERE A.COD_CLASE_OPERACION = @c ORDER BY 2", new { c = codClaseOperacion });
     }
 
     public async Task<RegistroCompra?> ShowbyidAsync(decimal NUM_REGISTRO)

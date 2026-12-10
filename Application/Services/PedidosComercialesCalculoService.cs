@@ -20,9 +20,9 @@ public class PedidosComercialesCalculoService : IPedidosComercialesCalculoServic
               return ApiResponse<IEnumerable<PedidosComercialesCalculo>>.Fail(ex.Message); }
     }
 
-    public async Task<ApiResponse<PedidosComercialesCalculo>> GetByIdAsync(int NUM_PEDIDO_COMERCIAL, string COD_TIPO_VALOR_CALCULO)
+    public async Task<ApiResponse<PedidosComercialesCalculo>> GetByIdAsync(string codClaseOperacion, string codTipoOperacion, int NUM_PEDIDO_COMERCIAL, string COD_TIPO_VALOR_CALCULO)
     {
-        try { var d = await _repo.ShowbyidAsync(NUM_PEDIDO_COMERCIAL, COD_TIPO_VALOR_CALCULO);
+        try { var d = await _repo.ShowbyidAsync(codClaseOperacion, codTipoOperacion, NUM_PEDIDO_COMERCIAL, COD_TIPO_VALOR_CALCULO);
               return d is null ? ApiResponse<PedidosComercialesCalculo>.Fail("No encontrado.") : ApiResponse<PedidosComercialesCalculo>.Ok(d); }
         catch (Exception ex) { _log.LogError(ex, Programa, Clase, nameof(GetByIdAsync));
               return ApiResponse<PedidosComercialesCalculo>.Fail(ex.Message); }
@@ -59,9 +59,9 @@ public class PedidosComercialesCalculoService : IPedidosComercialesCalculoServic
               return ApiResponse<WriteResult>.Fail(ex.Message); }
     }
 
-    public async Task<ApiResponse<WriteResult>> DeleteAsync(int NUM_PEDIDO_COMERCIAL, string COD_TIPO_VALOR_CALCULO)
+    public async Task<ApiResponse<WriteResult>> DeleteAsync(string codClaseOperacion, string codTipoOperacion, int NUM_PEDIDO_COMERCIAL, string COD_TIPO_VALOR_CALCULO)
     {
-        try { var r = await _repo.DeleteAsync(NUM_PEDIDO_COMERCIAL, COD_TIPO_VALOR_CALCULO);
+        try { var r = await _repo.DeleteAsync(codClaseOperacion, codTipoOperacion, NUM_PEDIDO_COMERCIAL, COD_TIPO_VALOR_CALCULO);
               return ApiResponse<WriteResult>.FromWriteResult(r, "Registro eliminado."); }
         catch (Exception ex) { _log.LogError(ex, Programa, Clase, nameof(DeleteAsync));
               return ApiResponse<WriteResult>.Fail(ex.Message); }

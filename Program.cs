@@ -1,4 +1,4 @@
-﻿using System.Text;
+using System.Text;
 using System.Threading.RateLimiting;
 using Dapper;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
@@ -55,7 +55,9 @@ builder.Services.AddControllers(opciones =>
     // COD_TIPO_ESTADO+COD_ESTADO. Se declara adonde se sabe que hace falta y se extiende
     // deliberadamente. Arranca en "Flujos:Modo" = Auditoria (appsettings), igual que Permisos.
     opciones.Filters.Add<KonSolutionsApi.API.Filters.FlujoAuthorizationFilter>();
-});
+})
+// Regla: los FLG_ sin marcar se guardan como false, nunca NULL (ver Common/FlgFalseJson.cs).
+.AddJsonOptions(o => o.JsonSerializerOptions.TypeInfoResolver = new System.Text.Json.Serialization.Metadata.DefaultJsonTypeInfoResolver { Modifiers = { FlgFalseJson.Modificador } });
 builder.Services.AddHttpClient();
 
 builder.Services.AddResponseCaching();
@@ -215,12 +217,40 @@ builder.Services.AddScoped<ICargosRepository, CargosRepository>();
 builder.Services.AddScoped<ICargosService, CargosService>();
 builder.Services.AddScoped<ICarrerasAcademicasRepository, CarrerasAcademicasRepository>();
 builder.Services.AddScoped<ICarrerasAcademicasService, CarrerasAcademicasService>();
+builder.Services.AddScoped<CatalogosPreciosVigenciasRepository>();
 builder.Services.AddScoped<ICatalogosPreciosDetalleComboRepository, CatalogosPreciosDetalleComboRepository>();
 builder.Services.AddScoped<ICatalogosPreciosDetalleComboService, CatalogosPreciosDetalleComboService>();
 builder.Services.AddScoped<ICatalogosPreciosDetalleRepository, CatalogosPreciosDetalleRepository>();
 builder.Services.AddScoped<ICatalogosPreciosDetalleService, CatalogosPreciosDetalleService>();
 builder.Services.AddScoped<ICatalogosPreciosRepository, CatalogosPreciosRepository>();
 builder.Services.AddScoped<ICatalogosPreciosService, CatalogosPreciosService>();
+builder.Services.AddScoped<ICajaBancosRepository, CajaBancosRepository>();
+builder.Services.AddScoped<ICajaBancosService, CajaBancosService>();
+builder.Services.AddScoped<IConciliacionBancariaRepository, ConciliacionBancariaRepository>();
+builder.Services.AddScoped<IConciliacionBancariaService, ConciliacionBancariaService>();
+builder.Services.AddScoped<IPosRepository, PosRepository>();
+builder.Services.AddScoped<IPosService, PosService>();
+builder.Services.AddScoped<IConsumoDashboardRepository, ConsumoDashboardRepository>();
+builder.Services.AddScoped<IConsumoDashboardService, ConsumoDashboardService>();
+builder.Services.AddScoped<IRendicionCuentasGestionRepository, RendicionCuentasGestionRepository>();
+builder.Services.AddScoped<IRendicionCuentasGestionService, RendicionCuentasGestionService>();
+builder.Services.AddScoped<ICotizacionCosteadaRepository, CotizacionCosteadaRepository>();
+builder.Services.AddScoped<ICotizacionCosteadaService, CotizacionCosteadaService>();
+builder.Services.AddScoped<IEntidadesTipoPrecioRepository, EntidadesTipoPrecioRepository>();
+builder.Services.AddScoped<IEntidadesTipoPrecioService, EntidadesTipoPrecioService>();
+builder.Services.AddScoped<IRegistroComercialRepository, RegistroComercialRepository>();
+builder.Services.AddScoped<IRegistroComercialService, RegistroComercialService>();
+builder.Services.AddScoped<IConceptosFinancierosRepository, ConceptosFinancierosRepository>();
+builder.Services.AddScoped<IConceptosFinancierosService, ConceptosFinancierosService>();
+builder.Services.AddScoped<PosSunatService>();
+builder.Services.AddScoped<ILetrasCambioRepository, LetrasCambioRepository>();
+builder.Services.AddScoped<ILetrasCambioService, LetrasCambioService>();
+builder.Services.AddScoped<IRegistroVentasRepository, RegistroVentasRepository>();
+builder.Services.AddScoped<IRegistroVentasService, RegistroVentasService>();
+builder.Services.AddScoped<IRegistroVentasXmlRepository, RegistroVentasXmlRepository>();
+builder.Services.AddScoped<IRegistroVentasXmlService, RegistroVentasXmlService>();
+builder.Services.AddScoped<IRegistroVentasSunatRepository, RegistroVentasSunatRepository>();
+builder.Services.AddScoped<IRegistroVentasSunatService, RegistroVentasSunatService>();
 builder.Services.AddScoped<ICategoriasComisionHistoricoRepository, CategoriasComisionHistoricoRepository>();
 builder.Services.AddScoped<ICategoriasComisionHistoricoService, CategoriasComisionHistoricoService>();
 builder.Services.AddScoped<ICategoriasComisionRepository, CategoriasComisionRepository>();
@@ -288,9 +318,14 @@ builder.Services.AddScoped<ICondicionesPagoService, CondicionesPagoService>();
 builder.Services.AddScoped<IConfiguracionContableRepository, ConfiguracionContableRepository>();
 builder.Services.AddScoped<IConfiguracionContableService, ConfiguracionContableService>();
 builder.Services.AddScoped<IConfiguracionGeneralRepository, ConfiguracionGeneralRepository>();
+builder.Services.AddScoped<ConfiguracionGeneralCombosRepository>();
+builder.Services.AddScoped<ConfiguracionEntornoVersionesRepository>();
+builder.Services.AddScoped<ProgramacionEntidadesTurnosRepository>();
 builder.Services.AddScoped<IConfiguracionGeneralService, ConfiguracionGeneralService>();
 builder.Services.AddScoped<IConfiguracionUsuarioRepository, ConfiguracionUsuarioRepository>();
 builder.Services.AddScoped<IConfiguracionUsuarioService, ConfiguracionUsuarioService>();
+builder.Services.AddScoped<IGrillasLayoutRepository, GrillasLayoutRepository>();
+builder.Services.AddScoped<IGrillasLayoutService, GrillasLayoutService>();
 builder.Services.AddScoped<IConfiguracionPedidosComercialesRepository, ConfiguracionPedidosComercialesRepository>();
 builder.Services.AddScoped<IConfiguracionPedidosComercialesService, ConfiguracionPedidosComercialesService>();
 builder.Services.AddScoped<IConfiguracionRepository, ConfiguracionRepository>();
@@ -480,6 +515,8 @@ builder.Services.AddScoped<ICopiaEstadosRepository, CopiaEstadosRepository>();
 builder.Services.AddScoped<ICopiaEstadosService, CopiaEstadosService>();
 builder.Services.AddScoped<IMatrizTiposOperacionRepository, MatrizTiposOperacionRepository>();
 builder.Services.AddScoped<IMatrizTiposOperacionService, MatrizTiposOperacionService>();
+builder.Services.AddScoped<IMatrizProductosRepository, MatrizProductosRepository>();
+builder.Services.AddScoped<IMatrizProductosService, MatrizProductosService>();
 builder.Services.AddScoped<IDisenosEstructuraRepository, DisenosEstructuraRepository>();
 builder.Services.AddScoped<IDisenosEstructuraService, DisenosEstructuraService>();
 builder.Services.AddScoped<IDisenosEspecificacionesRepository, DisenosEspecificacionesRepository>();
@@ -490,6 +527,8 @@ builder.Services.AddScoped<IOperacionesTiemposRepository, OperacionesTiemposRepo
 builder.Services.AddScoped<IOperacionesTiemposService, OperacionesTiemposService>();
 builder.Services.AddScoped<IMatricesOperacionesRepository, MatricesOperacionesRepository>();
 builder.Services.AddScoped<IMatricesOperacionesService, MatricesOperacionesService>();
+builder.Services.AddScoped<IFormulacionRepository, FormulacionRepository>();
+builder.Services.AddScoped<IFormulacionService, FormulacionService>();
 builder.Services.AddScoped<IPersonalLineasRepository, PersonalLineasRepository>();
 builder.Services.AddScoped<IPersonalLineasService, PersonalLineasService>();
 builder.Services.AddScoped<IOperacionesMigracionRepository, OperacionesMigracionRepository>();
@@ -1045,6 +1084,12 @@ builder.Services.AddScoped<IAplicacionesOpcionesAprobacionesRepository, Aplicaci
 builder.Services.AddScoped<IAplicacionesOpcionesAprobacionesService, AplicacionesOpcionesAprobacionesService>();
 builder.Services.AddScoped<IEntidadesPurchaseOrdersRepository, EntidadesPurchaseOrdersRepository>();
 builder.Services.AddScoped<IEntidadesPurchaseOrdersService, EntidadesPurchaseOrdersService>();
+builder.Services.AddScoped<IEntidadesPurchaseOrdersProductoRepository, EntidadesPurchaseOrdersProductoRepository>();
+builder.Services.AddScoped<IEntidadesPurchaseOrdersProductoService, EntidadesPurchaseOrdersProductoService>();
+builder.Services.AddScoped<IPoEspecificacionesRepository, PoEspecificacionesRepository>();
+builder.Services.AddScoped<IPoEspecificacionesService, PoEspecificacionesService>();
+builder.Services.AddScoped<IDisenosComponenteVariantesRepository, DisenosComponenteVariantesRepository>();
+builder.Services.AddScoped<IDisenosComponenteVariantesService, DisenosComponenteVariantesService>();
 builder.Services.AddScoped<IEntidadesPurchaseOrdersDespachoRepository, EntidadesPurchaseOrdersDespachoRepository>();
 builder.Services.AddScoped<IEntidadesPurchaseOrdersDespachoService, EntidadesPurchaseOrdersDespachoService>();
 builder.Services.AddScoped<IEntidadesPurchaseOrdersEspecificacionTecnicaRepository, EntidadesPurchaseOrdersEspecificacionTecnicaRepository>();
@@ -1152,8 +1197,6 @@ builder.Services.AddScoped<ITiposSucursalesRepository, TiposSucursalesRepository
 builder.Services.AddScoped<ITiposSucursalesService, TiposSucursalesService>();
 builder.Services.AddScoped<ITiposTagRepository, TiposTagRepository>();
 builder.Services.AddScoped<ITiposTagService, TiposTagService>();
-builder.Services.AddScoped<ITiposUnidadComercialRepository, TiposUnidadComercialRepository>();
-builder.Services.AddScoped<ITiposUnidadComercialService, TiposUnidadComercialService>();
 builder.Services.AddScoped<ITiposUnidadMedidaRepository, TiposUnidadMedidaRepository>();
 builder.Services.AddScoped<ITiposUnidadMedidaService, TiposUnidadMedidaService>();
 builder.Services.AddScoped<ITiposUnidadNegocioRepository, TiposUnidadNegocioRepository>();
@@ -1199,8 +1242,6 @@ builder.Services.AddScoped<ISistemaHerramientasRepository, SistemaHerramientasRe
 builder.Services.AddScoped<ISistemaHerramientasService, SistemaHerramientasService>();
 builder.Services.AddScoped<IUbigeosRepository, UbigeosRepository>();
 builder.Services.AddScoped<IUbigeosService, UbigeosService>();
-builder.Services.AddScoped<IUnidadesComercialesRepository, UnidadesComercialesRepository>();
-builder.Services.AddScoped<IUnidadesComercialesService, UnidadesComercialesService>();
 builder.Services.AddScoped<IUnidadesMedidaEquivalenciasRepository, UnidadesMedidaEquivalenciasRepository>();
 builder.Services.AddScoped<IUnidadesMedidaEquivalenciasService, UnidadesMedidaEquivalenciasService>();
 builder.Services.AddScoped<IUnidadesMedidaRepository, UnidadesMedidaRepository>();
@@ -1229,6 +1270,10 @@ builder.Services.AddScoped<IUtilidadesAnualesService, UtilidadesAnualesService>(
 builder.Services.AddScoped<IZonificacionRepository, ZonificacionRepository>();
 builder.Services.AddScoped<IZonificacionService, ZonificacionService>();
 
+builder.Services.AddScoped<IComercialTiposUnidadComercialRepository, ComercialTiposUnidadComercialRepository>();
+builder.Services.AddScoped<IComercialTiposUnidadComercialService, ComercialTiposUnidadComercialService>();
+builder.Services.AddScoped<IComercialUnidadesComercialesRepository, ComercialUnidadesComercialesRepository>();
+builder.Services.AddScoped<IComercialUnidadesComercialesService, ComercialUnidadesComercialesService>();
 builder.Services.AddScoped<IComercialTiposTransporteRepository, ComercialTiposTransporteRepository>();
 builder.Services.AddScoped<IComercialTiposTransporteService, ComercialTiposTransporteService>();
 builder.Services.AddScoped<ILogisticaTiposTransporteRepository, LogisticaTiposTransporteRepository>();
@@ -1273,6 +1318,8 @@ builder.Services.AddScoped<ITiposOpcionesService, TiposOpcionesService>();
 
 builder.Services.AddScoped<ITablasTiposEstadoRepository, TablasTiposEstadoRepository>();
 builder.Services.AddScoped<ITablasTiposEstadoService, TablasTiposEstadoService>();
+builder.Services.AddScoped<ITablasTiposMotivoRepository, TablasTiposMotivoRepository>();
+builder.Services.AddScoped<ITablasTiposMotivoService, TablasTiposMotivoService>();
 
 // RateLimitMiddleware.cs quedó vacío hace tiempo con un comentario diciendo que su lógica
 // "se migró" al RateLimiter nativo — pero ese AddRateLimiter()/UseRateLimiter() nunca se

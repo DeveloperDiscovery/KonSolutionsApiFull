@@ -1,6 +1,6 @@
 using System.Data;
-using Microsoft.Data.SqlClient;
 using Dapper;
+using Microsoft.Data.SqlClient;
 using KonSolutionsApi.Application.Interfaces;
 using KonSolutionsApi.Common;
 using KonSolutionsApi.Domain.Models.Finanzas;
@@ -8,119 +8,58 @@ using KonSolutionsApi.Infrastructure.Data;
 
 namespace KonSolutionsApi.Infrastructure.Repositories;
 
+/// <summary>Tipos de conceptos financieros y conceptos financieros (script 363). Altas y cambios van al mismo SP (actualiza y, si no existe, inserta).</summary>
 public class ConceptosFinancierosRepository : IConceptosFinancierosRepository
 {
     private readonly IDbConnectionFactory _db;
     public ConceptosFinancierosRepository(IDbConnectionFactory db) => _db = db;
+    private const CommandType SP = CommandType.StoredProcedure;
+    private static string? N(string? s) => string.IsNullOrWhiteSpace(s) ? null : s.Trim();
+    private const string PTipos = "PROC_FINANZAS_TIPOS_CONCEPTOS_FINANCIEROS_", PConceptos = "PROC_FINANZAS_CONCEPTOS_FINANCIEROS_";
 
-    public async Task<IEnumerable<ConceptosFinancieros>> ShowallAsync()
+    public async Task<List<TipoConceptoFinanciero>> TiposAsync(string? search)
     {
         using var conn = _db.CreateConnection();
-        return await conn.QueryAsync<ConceptosFinancieros>(SP.SCHEMAFinanzas.ConceptosFinancieros.Showall, commandType: CommandType.StoredProcedure);
+        return string.IsNullOrWhiteSpace(search) ? (await conn.QueryAsync<TipoConceptoFinanciero>(PTipos + "SHOWALL", commandType: SP)).ToList()
+            : (await conn.QueryAsync<TipoConceptoFinanciero>(PTipos + "SEARCH", new { SEARCH = search.Trim() }, commandType: SP)).ToList();
     }
-
-    public async Task<ConceptosFinancieros?> ShowbyidAsync(string COD_TIPO_CONCEPTO_FINANCIERO, string COD_CONCEPTO_FINANCIERO)
+    public async Task<TipoConceptoFinanciero?> TipoAsync(string cod)
     {
         using var conn = _db.CreateConnection();
-        return await conn.QueryFirstOrDefaultAsync<ConceptosFinancieros>(SP.SCHEMAFinanzas.ConceptosFinancieros.Showbyid, new { COD_TIPO_CONCEPTO_FINANCIERO = COD_TIPO_CONCEPTO_FINANCIERO, COD_CONCEPTO_FINANCIERO = COD_CONCEPTO_FINANCIERO }, commandType: CommandType.StoredProcedure);
+        return await conn.QueryFirstOrDefaultAsync<TipoConceptoFinanciero>(PTipos + "SHOWBYID", new { COD_TIPO_CONCEPTO_FINANCIERO = cod }, commandType: SP);
     }
-
-    public async Task<IEnumerable<ComboboxItem>> ShowcomboxAsync()
+    public async Task<List<ComboboxItem>> TiposComboboxAsync()
     {
         using var conn = _db.CreateConnection();
-        return await ComboboxReader.LeerAsync(conn, SP.SCHEMAFinanzas.ConceptosFinancieros.Showcombox);
+        return (await conn.QueryAsync<ComboboxItem>(PTipos + "COMBOBOX", commandType: SP)).ToList();
     }
+    public Task<WriteResult> TipoGuardarAsync(TipoConceptoFinancieroDto d, string codUsuario, string codEstacion)
+        => Escribir(PTipos + "INSERT", new { COD_TIPO_CONCEPTO_FINANCIERO = N(d.COD_TIPO_CONCEPTO_FINANCIERO), DES_TIPO_CONCEPTO_FINANCIERO = N(d.DES_TIPO_CONCEPTO_FINANCIERO), COD_USUARIO = codUsuario, COD_ESTACION = codEstacion });
+    public Task<WriteResult> TipoEliminarAsync(string cod) => Escribir(PTipos + "DELETE", new { COD_TIPO_CONCEPTO_FINANCIERO = cod });
 
-    public async Task<IEnumerable<ConceptosFinancieros>> SearchAsync(ConceptosFinancierosSearchDto dto)
+    public async Task<List<ConceptoFinanciero>> ConceptosAsync(string tipo)
     {
         using var conn = _db.CreateConnection();
-        return await conn.QueryAsync<ConceptosFinancieros>(SP.SCHEMAFinanzas.ConceptosFinancieros.Search, new { SEARCH = dto.Search }, commandType: CommandType.StoredProcedure);
+        return (await conn.QueryAsync<ConceptoFinanciero>(PConceptos + "SHOWBYTIPO", new { COD_TIPO_CONCEPTO_FINANCIERO = tipo }, commandType: SP)).ToList();
     }
-
-    public async Task<WriteResult> InsertAsync(ConceptosFinancierosInsertDto dto, string codUsuario, string codEstacion)
+    public async Task<ConceptoFinanciero?> ConceptoAsync(string tipo, string cod)
     {
         using var conn = _db.CreateConnection();
-        var p = new DynamicParameters();
-        p.Add("COD_TIPO_CONCEPTO_FINANCIERO", dto.COD_TIPO_CONCEPTO_FINANCIERO);
-        p.Add("COD_CONCEPTO_FINANCIERO", dto.COD_CONCEPTO_FINANCIERO);
-        p.Add("DES_CONCEPTO_FINANCIERO", dto.DES_CONCEPTO_FINANCIERO);
-        p.Add("COD_CLASE_OPERACION", dto.COD_CLASE_OPERACION);
-        p.Add("COD_TIPO_OPERACION", dto.COD_TIPO_OPERACION);
-        p.Add("COD_CUENTA_CONTABLE", dto.COD_CUENTA_CONTABLE);
-        p.Add("COD_CENTRO_COSTO", dto.COD_CENTRO_COSTO);
-        p.Add("COD_PRODUCTO_GASTO", dto.COD_PRODUCTO_GASTO);
-        p.Add("NUM_REGISTRO", dto.NUM_REGISTRO);
-        p.Add("COD_TIPO_ESTADO", dto.COD_TIPO_ESTADO);
-        p.Add("COD_ESTADO", dto.COD_ESTADO);
-        p.Add("COD_USUARIO_REGISTRO", codUsuario);
-        p.Add("COD_ESTACION_REGISTRO", codEstacion);
-try
-    {
-                var r = await conn.QueryFirstOrDefaultAsync<WriteResult>(SP.SCHEMAFinanzas.ConceptosFinancieros.Insert, p, commandType: CommandType.StoredProcedure);
-        return r ?? new WriteResult { Estado = "OK", AffectedRows = 1 };
+        return await conn.QueryFirstOrDefaultAsync<ConceptoFinanciero>(PConceptos + "SHOWBYID", new { COD_TIPO_CONCEPTO_FINANCIERO = tipo, COD_CONCEPTO_FINANCIERO = cod }, commandType: SP);
     }
-    catch (SqlException ex)
-    {
-        return new WriteResult
+    public Task<WriteResult> ConceptoGuardarAsync(ConceptoFinancieroDto d, string codUsuario, string codEstacion)
+        => Escribir(PConceptos + "INSERT", new
         {
-            Estado = "ERROR", Mensaje = ex.Message, ErrorNumber = ex.Number,
-            ErrorProcedure = SP.SCHEMAFinanzas.ConceptosFinancieros.Insert,
-            SqlSentence = SqlSentenceHelper.Build(SP.SCHEMAFinanzas.ConceptosFinancieros.Insert, p)
-        };
-    }
-}
+            COD_TIPO_CONCEPTO_FINANCIERO = N(d.COD_TIPO_CONCEPTO_FINANCIERO), COD_CONCEPTO_FINANCIERO = N(d.COD_CONCEPTO_FINANCIERO), DES_CONCEPTO_FINANCIERO = N(d.DES_CONCEPTO_FINANCIERO),
+            COD_CLASE_OPERACION = N(d.COD_CLASE_OPERACION), COD_TIPO_OPERACION = N(d.COD_TIPO_OPERACION), COD_CUENTA_CONTABLE = N(d.COD_CUENTA_CONTABLE), COD_CENTRO_COSTO = N(d.COD_CENTRO_COSTO), COD_PRODUCTO_GASTO = N(d.COD_PRODUCTO_GASTO), d.VAL_TOPE_SIN_COMPROBANTE, d.NUM_ORDEN, d.FLG_POS,
+            d.COD_TIPO_ESTADO, d.COD_ESTADO, COD_USUARIO = codUsuario, COD_ESTACION = codEstacion
+        });
+    public Task<WriteResult> ConceptoEliminarAsync(string tipo, string cod) => Escribir(PConceptos + "DELETE", new { COD_TIPO_CONCEPTO_FINANCIERO = tipo, COD_CONCEPTO_FINANCIERO = cod });
 
-    /// <summary>Modificación. Mismo contrato de parámetros que el alta.</summary>
-    public async Task<WriteResult> UpdateAsync(ConceptosFinancierosUpdateDto dto, string codUsuario, string codEstacion)
+    private async Task<WriteResult> Escribir(string sp, object p)
     {
         using var conn = _db.CreateConnection();
-        var p = new DynamicParameters();
-        p.Add("COD_TIPO_CONCEPTO_FINANCIERO", dto.COD_TIPO_CONCEPTO_FINANCIERO);
-        p.Add("COD_CONCEPTO_FINANCIERO", dto.COD_CONCEPTO_FINANCIERO);
-        p.Add("DES_CONCEPTO_FINANCIERO", dto.DES_CONCEPTO_FINANCIERO);
-        p.Add("COD_CLASE_OPERACION", dto.COD_CLASE_OPERACION);
-        p.Add("COD_TIPO_OPERACION", dto.COD_TIPO_OPERACION);
-        p.Add("COD_CUENTA_CONTABLE", dto.COD_CUENTA_CONTABLE);
-        p.Add("COD_CENTRO_COSTO", dto.COD_CENTRO_COSTO);
-        p.Add("COD_PRODUCTO_GASTO", dto.COD_PRODUCTO_GASTO);
-        p.Add("NUM_REGISTRO", dto.NUM_REGISTRO);
-        p.Add("COD_TIPO_ESTADO", dto.COD_TIPO_ESTADO);
-        p.Add("COD_ESTADO", dto.COD_ESTADO);
-        p.Add("COD_USUARIO_REGISTRO", codUsuario);
-        p.Add("COD_ESTACION_REGISTRO", codEstacion);
-try
-    {
-                var r = await conn.QueryFirstOrDefaultAsync<WriteResult>(SP.SCHEMAFinanzas.ConceptosFinancieros.Update, p, commandType: CommandType.StoredProcedure);
-        return r ?? new WriteResult { Estado = "OK", AffectedRows = 1 };
+        try { return await conn.QueryFirstOrDefaultAsync<WriteResult>(sp, p, commandType: SP) ?? new WriteResult { Estado = "OK", AffectedRows = 1 }; }
+        catch (SqlException ex) { return new WriteResult { Estado = "ERROR", Mensaje = ex.Message, ErrorNumber = ex.Number, ErrorProcedure = sp, SqlSentence = SqlSentenceHelper.Build(sp, p) }; }
     }
-    catch (SqlException ex)
-    {
-        return new WriteResult
-        {
-            Estado = "ERROR", Mensaje = ex.Message, ErrorNumber = ex.Number,
-            ErrorProcedure = SP.SCHEMAFinanzas.ConceptosFinancieros.Update,
-            SqlSentence = SqlSentenceHelper.Build(SP.SCHEMAFinanzas.ConceptosFinancieros.Update, p)
-        };
-    }
-}
-
-    public async Task<WriteResult> DeleteAsync(string COD_TIPO_CONCEPTO_FINANCIERO, string COD_CONCEPTO_FINANCIERO)
-    {
-        using var conn = _db.CreateConnection();
-try
-    {
-                var r = await conn.QueryFirstOrDefaultAsync<WriteResult>(SP.SCHEMAFinanzas.ConceptosFinancieros.Delete, new { COD_TIPO_CONCEPTO_FINANCIERO = COD_TIPO_CONCEPTO_FINANCIERO, COD_CONCEPTO_FINANCIERO = COD_CONCEPTO_FINANCIERO }, commandType: CommandType.StoredProcedure);
-        return r ?? new WriteResult { Estado = "OK", AffectedRows = 1 };
-    }
-    catch (SqlException ex)
-    {
-        return new WriteResult
-        {
-            Estado = "ERROR", Mensaje = ex.Message, ErrorNumber = ex.Number,
-            ErrorProcedure = SP.SCHEMAFinanzas.ConceptosFinancieros.Delete,
-            SqlSentence = SqlSentenceHelper.Build(SP.SCHEMAFinanzas.ConceptosFinancieros.Delete, new { COD_TIPO_CONCEPTO_FINANCIERO = COD_TIPO_CONCEPTO_FINANCIERO, COD_CONCEPTO_FINANCIERO = COD_CONCEPTO_FINANCIERO })
-        };
-    }
-}
-
 }

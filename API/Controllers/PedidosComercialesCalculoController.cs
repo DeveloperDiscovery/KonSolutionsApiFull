@@ -25,9 +25,9 @@ public class PedidosComercialesCalculoController : BaseController
     public async Task<IActionResult> GetPorCabecera(string codClaseOperacion, string codTipoOperacion, decimal numPedidoComercial)
     { var r = await _service.GetAllAsync(codClaseOperacion, codTipoOperacion, numPedidoComercial); return r.Success ? Ok(r) : BadRequest(r); }
 
-    [HttpGet("{NUM_PEDIDO_COMERCIAL}/{COD_TIPO_VALOR_CALCULO}")]
-    public async Task<IActionResult> GetById(int NUM_PEDIDO_COMERCIAL, string COD_TIPO_VALOR_CALCULO)
-    { var r = await _service.GetByIdAsync(NUM_PEDIDO_COMERCIAL, COD_TIPO_VALOR_CALCULO); return r.Success ? Ok(r) : NotFound(r); }
+    [HttpGet("{codClaseOperacion}/{codTipoOperacion}/{NUM_PEDIDO_COMERCIAL}/{COD_TIPO_VALOR_CALCULO}")]
+    public async Task<IActionResult> GetById(string codClaseOperacion, string codTipoOperacion, int NUM_PEDIDO_COMERCIAL, string COD_TIPO_VALOR_CALCULO)
+    { var r = await _service.GetByIdAsync(codClaseOperacion, codTipoOperacion, NUM_PEDIDO_COMERCIAL, COD_TIPO_VALOR_CALCULO); return r.Success ? Ok(r) : NotFound(r); }
 
     [HttpGet("combobox")]
     public async Task<IActionResult> GetCombobox()
@@ -75,8 +75,8 @@ public class PedidosComercialesCalculoController : BaseController
     public async Task<IActionResult> RevertirProforma(string codClaseOperacion, string codTipoOperacion, decimal numPedidoComercial)
     { var r = await _service.RevertirProformaAsync(codClaseOperacion, codTipoOperacion, numPedidoComercial, GetCodUsuario(), GetEstacion()); return r.Success ? Ok(r) : BadRequest(r); }
 
-    [HttpDelete("{NUM_PEDIDO_COMERCIAL}/{COD_TIPO_VALOR_CALCULO}")]
-    public async Task<IActionResult> Delete(int NUM_PEDIDO_COMERCIAL, string COD_TIPO_VALOR_CALCULO)
-    { var r = await _service.DeleteAsync(NUM_PEDIDO_COMERCIAL, COD_TIPO_VALOR_CALCULO); return r.Success ? Ok(r) : BadRequest(r); }
+    [HttpDelete("{codClaseOperacion}/{codTipoOperacion}/{NUM_PEDIDO_COMERCIAL}/{COD_TIPO_VALOR_CALCULO}")]
+    public async Task<IActionResult> Delete(string codClaseOperacion, string codTipoOperacion, int NUM_PEDIDO_COMERCIAL, string COD_TIPO_VALOR_CALCULO)
+    { var r = await _service.DeleteAsync(codClaseOperacion, codTipoOperacion, NUM_PEDIDO_COMERCIAL, COD_TIPO_VALOR_CALCULO); return r.Success ? Ok(r) : BadRequest(r); }
 
 }

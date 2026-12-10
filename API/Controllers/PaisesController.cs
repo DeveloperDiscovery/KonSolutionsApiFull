@@ -18,9 +18,11 @@ public class PaisesController : BaseController
     private readonly IPaisesService       _service;
     private readonly IDbConnectionFactory _db;
     private readonly FlagDownloadProgress _progress;
+    private readonly ILogger<PaisesController> _logger;
 
-    public PaisesController(IPaisesService service, IDbConnectionFactory db, FlagDownloadProgress progress)
+    public PaisesController(IPaisesService service, IDbConnectionFactory db, FlagDownloadProgress progress, ILogger<PaisesController> logger)
     {
+        _logger   = logger;
         _service  = service;
         _db       = db;
         _progress = progress;
@@ -142,11 +144,11 @@ public class PaisesController : BaseController
                             new { p.COD_PAIS, IMG_ICONO = png, IMG_ICONO_SVG = svg },
                             commandType: CommandType.StoredProcedure);
                 }
-                catch { }
+                catch (Exception ex) { _logger.LogWarning(ex, "No se pudo guardar la bandera del país {Pais}; se sigue con el siguiente.", p.COD_PAIS); }   // una bandera que falla no corta la descarga de las demás
                 finally { _progress.Processed++; }
             }
         }
-        catch { }
+        catch (Exception ex) { _logger.LogError(ex, "Falló la descarga de las banderas de los países."); }   // es una tarea en segundo plano: no hay petición a la que responder
         finally { _progress.IsRunning = false; }
     }
 }

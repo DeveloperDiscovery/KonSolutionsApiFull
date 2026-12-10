@@ -12,59 +12,32 @@ public class ConceptosFinancierosService : IConceptosFinancierosService
     private readonly ErrorLogService _log;
     public ConceptosFinancierosService(IConceptosFinancierosRepository repo, ErrorLogService log) { _repo = repo; _log = log; }
 
-    public async Task<ApiResponse<IEnumerable<ConceptosFinancieros>>> GetAllAsync()
+    private async Task<ApiResponse<T>> Run<T>(Func<Task<T>> f, string metodo)
     {
-        try { var d = (await _repo.ShowallAsync()).ToList();
-              return ApiResponse<IEnumerable<ConceptosFinancieros>>.Ok(d, total: d.Count); }
-        catch (Exception ex) { _log.LogError(ex, Programa, Clase, nameof(GetAllAsync));
-              return ApiResponse<IEnumerable<ConceptosFinancieros>>.Fail(ex.Message); }
+        try { return ApiResponse<T>.Ok(await f()); }
+        catch (Exception ex) { _log.LogError(ex, Programa, Clase, metodo); return ApiResponse<T>.Fail(ex.Message); }
+    }
+    private async Task<ApiResponse<WriteResult>> Escribir(Func<Task<WriteResult>> f, string ok, string metodo)
+    {
+        try { return ApiResponse<WriteResult>.FromWriteResult(await f(), ok); }
+        catch (Exception ex) { _log.LogError(ex, Programa, Clase, metodo); return ApiResponse<WriteResult>.Fail(ex.Message); }
     }
 
-    public async Task<ApiResponse<ConceptosFinancieros>> GetByIdAsync(string COD_TIPO_CONCEPTO_FINANCIERO, string COD_CONCEPTO_FINANCIERO)
+    public Task<ApiResponse<List<TipoConceptoFinanciero>>> TiposAsync(string? search) => Run(() => _repo.TiposAsync(search), nameof(TiposAsync));
+    public async Task<ApiResponse<TipoConceptoFinanciero>> TipoAsync(string cod)
     {
-        try { var d = await _repo.ShowbyidAsync(COD_TIPO_CONCEPTO_FINANCIERO, COD_CONCEPTO_FINANCIERO);
-              return d is null ? ApiResponse<ConceptosFinancieros>.Fail("No encontrado.") : ApiResponse<ConceptosFinancieros>.Ok(d); }
-        catch (Exception ex) { _log.LogError(ex, Programa, Clase, nameof(GetByIdAsync));
-              return ApiResponse<ConceptosFinancieros>.Fail(ex.Message); }
+        var r = await Run(() => _repo.TipoAsync(cod), nameof(TipoAsync));
+        return r.Success && r.Data is null ? ApiResponse<TipoConceptoFinanciero>.Fail("No encontrado.") : r!;
     }
-
-    public async Task<ApiResponse<IEnumerable<ComboboxItem>>> GetComboboxAsync()
+    public Task<ApiResponse<List<KonSolutionsApi.Common.ComboboxItem>>> TiposComboboxAsync() => Run(() => _repo.TiposComboboxAsync(), nameof(TiposComboboxAsync));
+    public Task<ApiResponse<WriteResult>> TipoGuardarAsync(TipoConceptoFinancieroDto dto, string codUsuario, string codEstacion) => Escribir(() => _repo.TipoGuardarAsync(dto, codUsuario, codEstacion), "Registro guardado.", nameof(TipoGuardarAsync));
+    public Task<ApiResponse<WriteResult>> TipoEliminarAsync(string cod) => Escribir(() => _repo.TipoEliminarAsync(cod), "Registro eliminado.", nameof(TipoEliminarAsync));
+    public Task<ApiResponse<List<ConceptoFinanciero>>> ConceptosAsync(string tipo) => Run(() => _repo.ConceptosAsync(tipo), nameof(ConceptosAsync));
+    public async Task<ApiResponse<ConceptoFinanciero>> ConceptoAsync(string tipo, string cod)
     {
-        try { return ApiResponse<IEnumerable<ComboboxItem>>.Ok(await _repo.ShowcomboxAsync()); }
-        catch (Exception ex) { _log.LogError(ex, Programa, Clase, nameof(GetComboboxAsync));
-              return ApiResponse<IEnumerable<ComboboxItem>>.Fail(ex.Message); }
+        var r = await Run(() => _repo.ConceptoAsync(tipo, cod), nameof(ConceptoAsync));
+        return r.Success && r.Data is null ? ApiResponse<ConceptoFinanciero>.Fail("No encontrado.") : r!;
     }
-
-    public async Task<ApiResponse<IEnumerable<ConceptosFinancieros>>> SearchAsync(ConceptosFinancierosSearchDto dto)
-    {
-        try { var d = (await _repo.SearchAsync(dto)).ToList();
-              return ApiResponse<IEnumerable<ConceptosFinancieros>>.Ok(d, total: d.Count); }
-        catch (Exception ex) { _log.LogError(ex, Programa, Clase, nameof(SearchAsync));
-              return ApiResponse<IEnumerable<ConceptosFinancieros>>.Fail(ex.Message); }
-    }
-
-    public async Task<ApiResponse<WriteResult>> InsertAsync(ConceptosFinancierosInsertDto dto, string codUsuario, string codEstacion)
-    {
-        try { var r = await _repo.InsertAsync(dto, codUsuario, codEstacion);
-              return ApiResponse<WriteResult>.FromWriteResult(r, "Registro guardado."); }
-        catch (Exception ex) { _log.LogError(ex, Programa, Clase, nameof(InsertAsync));
-              return ApiResponse<WriteResult>.Fail(ex.Message); }
-    }
-
-    public async Task<ApiResponse<WriteResult>> UpdateAsync(ConceptosFinancierosUpdateDto dto, string codUsuario, string codEstacion)
-    {
-        try { var r = await _repo.UpdateAsync(dto, codUsuario, codEstacion);
-              return ApiResponse<WriteResult>.FromWriteResult(r, "Registro modificado."); }
-        catch (Exception ex) { _log.LogError(ex, Programa, Clase, nameof(UpdateAsync));
-              return ApiResponse<WriteResult>.Fail(ex.Message); }
-    }
-
-    public async Task<ApiResponse<WriteResult>> DeleteAsync(string COD_TIPO_CONCEPTO_FINANCIERO, string COD_CONCEPTO_FINANCIERO)
-    {
-        try { var r = await _repo.DeleteAsync(COD_TIPO_CONCEPTO_FINANCIERO, COD_CONCEPTO_FINANCIERO);
-              return ApiResponse<WriteResult>.FromWriteResult(r, "Registro eliminado."); }
-        catch (Exception ex) { _log.LogError(ex, Programa, Clase, nameof(DeleteAsync));
-              return ApiResponse<WriteResult>.Fail(ex.Message); }
-    }
-
+    public Task<ApiResponse<WriteResult>> ConceptoGuardarAsync(ConceptoFinancieroDto dto, string codUsuario, string codEstacion) => Escribir(() => _repo.ConceptoGuardarAsync(dto, codUsuario, codEstacion), "Registro guardado.", nameof(ConceptoGuardarAsync));
+    public Task<ApiResponse<WriteResult>> ConceptoEliminarAsync(string tipo, string cod) => Escribir(() => _repo.ConceptoEliminarAsync(tipo, cod), "Registro eliminado.", nameof(ConceptoEliminarAsync));
 }

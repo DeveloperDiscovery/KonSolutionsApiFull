@@ -7,6 +7,7 @@ public interface IRegistroComprasRepository
 {
     // cabecera
     Task<IEnumerable<RegistroCompra>> SearchAsync(RegistroCompraSearchDto dto);
+    Task<IEnumerable<ComboboxItem>> ProveedoresAsync(string codClaseOperacion);
     Task<RegistroCompra?> ShowbyidAsync(decimal NUM_REGISTRO);
     Task<WriteResult> InsertAsync(RegistroCompraInsertDto dto, string codUsuario, string codEstacion);
     Task<WriteResult> UpdateAsync(RegistroCompraUpdateDto dto, string codUsuario, string codEstacion);
@@ -68,6 +69,7 @@ public class RegistroComprasConfigXml
 public interface IRegistroComprasService
 {
     Task<ApiResponse<IEnumerable<RegistroCompra>>> SearchAsync(RegistroCompraSearchDto dto);
+    Task<ApiResponse<IEnumerable<ComboboxItem>>> ProveedoresAsync(string codClaseOperacion);
     Task<ApiResponse<RegistroCompra>> GetByIdAsync(decimal NUM_REGISTRO);
     Task<ApiResponse<WriteResult>> InsertAsync(RegistroCompraInsertDto dto, string codUsuario, string codEstacion);
     Task<ApiResponse<WriteResult>> UpdateAsync(RegistroCompraUpdateDto dto, string codUsuario, string codEstacion);

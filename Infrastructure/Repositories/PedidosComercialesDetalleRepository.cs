@@ -59,6 +59,8 @@ public class PedidosComercialesDetalleRepository : IPedidosComercialesDetalleRep
         p.Add("COD_TIPO_OPERACION", dto.COD_TIPO_OPERACION);
         p.Add("NUM_PEDIDO_COMERCIAL", dto.NUM_PEDIDO_COMERCIAL);
         p.Add("NUM_SECUENCIA", dto.NUM_SECUENCIA);
+        // solo se envian si se pide el precio de catalogo: asi la API sigue funcionando aunque el script 196 aun no este aplicado
+        if (dto.FLG_PRECIO_CATALOGO) { p.Add("FLG_PRECIO_CATALOGO", true); p.Add("FECHA_HORA_PRECIO", dto.FECHA_HORA_PRECIO); }
         p.Add("COD_DISENO", Nulo(dto.COD_DISENO));
         p.Add("NUM_VERSION", dto.NUM_VERSION);
         p.Add("COD_PRODUCTO", dto.COD_PRODUCTO);
@@ -115,6 +117,14 @@ public class PedidosComercialesDetalleRepository : IPedidosComercialesDetalleRep
                 SqlSentence = SqlSentenceHelper.Build(SP.SCHEMAComercial.PedidosComercialesDetalle.Insert, p)
             };
         }
+    }
+
+    /// <summary>Precio congelado de las lineas de un pedido (catalogo base y promociones aplicadas al tomarlas).</summary>
+    public async Task<IEnumerable<PedidosComercialesDetallePrecio>> PreciosCongeladosAsync(string codClaseOperacion, string codTipoOperacion, decimal numPedidoComercial, int? numSecuencia)
+    {
+        using var conn = _db.CreateConnection();
+        return await conn.QueryAsync<PedidosComercialesDetallePrecio>("PROC_COMERCIAL_PEDIDOS_COMERCIALES_DETALLE_PRECIO_SHOWALL",
+            new { COD_CLASE_OPERACION = codClaseOperacion, COD_TIPO_OPERACION = codTipoOperacion, NUM_PEDIDO_COMERCIAL = numPedidoComercial, NUM_SECUENCIA = numSecuencia }, commandType: CommandType.StoredProcedure);
     }
 
     public async Task<WriteResult> UpdateAsync(PedidosComercialesDetalleUpdateDto dto)

@@ -28,6 +28,13 @@ public class ProductosService : IProductosService
               return ApiResponse<Productos>.Fail(ex.Message); }
     }
 
+    public async Task<ApiResponse<IEnumerable<ComboboxItem>>> GetComboboxServiciosAsync()
+    {
+        try { return ApiResponse<IEnumerable<ComboboxItem>>.Ok(await _repo.ShowcomboxServiciosAsync()); }
+        catch (Exception ex) { _log.LogError(ex, Programa, Clase, nameof(GetComboboxServiciosAsync));
+              return ApiResponse<IEnumerable<ComboboxItem>>.Fail(ex.Message); }
+    }
+
     public async Task<ApiResponse<IEnumerable<ComboboxItem>>> GetComboboxAsync()
     {
         try { return ApiResponse<IEnumerable<ComboboxItem>>.Ok(await _repo.ShowcomboxAsync()); }

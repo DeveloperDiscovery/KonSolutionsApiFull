@@ -15,8 +15,8 @@ public class Zonificacion
     public string? COD_TIPO_ZONIFICACION { get; set; }
     public int? NUM_NIVEL { get; set; }
     public int? NUM_NIVEL_ORDEN { get; set; }
-    public int? VAL_ANCHO_METROS { get; set; }
-    public int? VAL_LARGO_METROS { get; set; }
+    public decimal? VAL_ANCHO_METROS { get; set; }
+    public decimal? VAL_LARGO_METROS { get; set; }
     public bool? FLG_MOSTRAR_DESCENDENTE { get; set; }
     public byte[]? IMG_PLANO { get; set; }
     public int? COD_TIPO_ESTADO { get; set; }
@@ -38,6 +38,14 @@ public class Zonificacion
     public string? DES_SUCURSAL { get; set; }
     public string? DES_TOKEN_FACTURACION { get; set; }
     public string? DES_TIPO_ZONIFICACION { get; set; }
+    /// <summary>Colores de la ZONA (DES_BACKCOLOR/DES_FORECOLOR de arriba son los del estado). El POS pinta con ellos las unidades de la zona.</summary>
+    public string? DES_BACKCOLOR_ZONA { get; set; }
+    public string? DES_FORECOLOR_ZONA { get; set; }
+    /// <summary>Proceso (cocina, bar...) y sub proceso al que se vincula la zona; ninguno es obligatorio.</summary>
+    public string? COD_PROCESO { get; set; }
+    public string? COD_SUB_PROCESO { get; set; }
+    public string? DES_PROCESO { get; set; }
+    public string? DES_SUB_PROCESO { get; set; }
 }
 
 /// <summary>El SP _INSERT hace upsert. Al crear, COD_ZONIFICACION va vacío: el SP arma el
@@ -53,12 +61,16 @@ public class ZonificacionInsertDto
     public string? COD_TIPO_ZONIFICACION { get; set; }
     public int? NUM_NIVEL { get; set; }
     public int? NUM_NIVEL_ORDEN { get; set; }
-    public int? VAL_ANCHO_METROS { get; set; }
-    public int? VAL_LARGO_METROS { get; set; }
+    public decimal? VAL_ANCHO_METROS { get; set; }
+    public decimal? VAL_LARGO_METROS { get; set; }
     public bool? FLG_MOSTRAR_DESCENDENTE { get; set; }
     public byte[]? IMG_PLANO { get; set; }
     public int? COD_TIPO_ESTADO { get; set; }
     public int? COD_ESTADO { get; set; }
+    public string? DES_BACKCOLOR_ZONA { get; set; }
+    public string? DES_FORECOLOR_ZONA { get; set; }
+    public string? COD_PROCESO { get; set; }
+    public string? COD_SUB_PROCESO { get; set; }
 }
 
 public class ZonificacionSearchDto

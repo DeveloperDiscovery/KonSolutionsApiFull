@@ -64,6 +64,14 @@ public class FamiliasProductoRepository : IFamiliasProductoRepository
         p.Add("COD_ESTADO", dto.COD_ESTADO);
         p.Add("COD_USUARIO_REGISTRO", codUsuario);
         p.Add("COD_ESTACION_REGISTRO", codEstacion);
+        p.Add("IMG_PICTURE", dto.IMG_PICTURE, DbType.Binary);
+        p.Add("DES_BACKCOLOR", NuloSiVacio(dto.DES_BACKCOLOR));
+        p.Add("DES_FORECOLOR", NuloSiVacio(dto.DES_FORECOLOR));
+        p.Add("FLG_CONTROL_STOCK", dto.FLG_CONTROL_STOCK);
+        p.Add("FLG_PRODUCCION_A_PEDIDO_INMEDIATO", dto.FLG_PRODUCCION_A_PEDIDO_INMEDIATO);
+        p.Add("FLG_PRODUCCION_A_PEDIDO_PROGRAMADO", dto.FLG_PRODUCCION_A_PEDIDO_PROGRAMADO);
+        // nulo = no cambia el proceso; vacio = sin proceso
+        p.Add("COD_PROCESO", dto.COD_PROCESO is null ? null : dto.COD_PROCESO.Trim());
 try
     {
                 var r = await conn.QueryFirstOrDefaultAsync<WriteResult>(SP.SCHEMAEstandar.FamiliasProducto.Insert, p, commandType: CommandType.StoredProcedure);

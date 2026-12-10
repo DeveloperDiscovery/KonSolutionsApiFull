@@ -50,6 +50,21 @@ public class RegistroCompra
     public short? COD_ESTADO_CONCILIACION { get; set; }
     public string COD_ESTADO_ALIAS_CONCILIACION { get; set; } = "REG";
     public string? DES_ESTADO_CONCILIACION { get; set; }
+    /// <summary>El estado del comprobante según su tipo de operación (tipo de estado relacionado), el estado de pago y los colores de la conciliación (script 211).</summary>
+    public short? COD_TIPO_ESTADO { get; set; }
+    public short? COD_ESTADO { get; set; }
+    public string? COD_ESTADO_ALIAS { get; set; }
+    public string? DES_ESTADO { get; set; }
+    public string? DES_BACKCOLOR { get; set; }
+    public string? DES_FORECOLOR { get; set; }
+    public short? COD_TIPO_ESTADO_PAGO { get; set; }
+    public short? COD_ESTADO_PAGO { get; set; }
+    public string? COD_ESTADO_ALIAS_PAGO { get; set; }
+    public string? DES_ESTADO_PAGO { get; set; }
+    public string? DES_BACKCOLOR_PAGO { get; set; }
+    public string? DES_FORECOLOR_PAGO { get; set; }
+    public string? DES_BACKCOLOR_CONCILIACION { get; set; }
+    public string? DES_FORECOLOR_CONCILIACION { get; set; }
     public bool? FLG_EDITABLE { get; set; }
     public int? NUM_PEDIDOS { get; set; }
     public bool? FLG_TIENE_XML { get; set; }
@@ -84,6 +99,10 @@ public class RegistroCompraSearchDto
     public string? COD_ESTADO_ALIAS_CONCILIACION { get; set; }
     public DateTime? FEC_DESDE { get; set; }
     public DateTime? FEC_HASTA { get; set; }
+    /// <summary>Estado del documento (REG, ANU, ...).</summary>
+    public string? COD_ESTADO_ALIAS { get; set; }
+    /// <summary>Fecha del rango: E = emisión (por defecto), R = registro.</summary>
+    public string? COD_TIPO_FECHA { get; set; }
     public int? NUM_FILAS { get; set; }
 }
 
@@ -203,6 +222,8 @@ public class RegistroCompraPedido
     public string? COD_MONEDA { get; set; }
     public decimal? VAL_TOTAL { get; set; }
     public string? DES_ESTADO { get; set; }
+    public string? DES_BACKCOLOR { get; set; }
+    public string? DES_FORECOLOR { get; set; }
     public string? COD_ESTADO_ALIAS { get; set; }
     /// <summary>Verdadero si la orden es de bienes; falso si es de servicios.</summary>
     public bool? FLG_BIEN { get; set; }
@@ -558,4 +579,6 @@ public class RegistroCompraAnticipo
     /// <summary>Estado del anticipo: alias (REG, VAL, APR, CON, ANU...) y su descripción.</summary>
     public string? COD_ESTADO_ALIAS { get; set; }
     public string? DES_ESTADO { get; set; }
+    public string? DES_BACKCOLOR { get; set; }
+    public string? DES_FORECOLOR { get; set; }
 }

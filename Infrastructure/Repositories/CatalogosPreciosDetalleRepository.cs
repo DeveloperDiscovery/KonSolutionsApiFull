@@ -13,10 +13,10 @@ public class CatalogosPreciosDetalleRepository : ICatalogosPreciosDetalleReposit
     private readonly IDbConnectionFactory _db;
     public CatalogosPreciosDetalleRepository(IDbConnectionFactory db) => _db = db;
 
-    public async Task<IEnumerable<CatalogosPreciosDetalle>> ShowallAsync()
+    public async Task<IEnumerable<CatalogosPreciosDetalle>> ShowallAsync(int NUM_CATALOGO_PRECIOS)
     {
         using var conn = _db.CreateConnection();
-        return await conn.QueryAsync<CatalogosPreciosDetalle>(SP.SCHEMAComercial.CatalogosPreciosDetalle.Showall, commandType: CommandType.StoredProcedure);
+        return await conn.QueryAsync<CatalogosPreciosDetalle>(SP.SCHEMAComercial.CatalogosPreciosDetalle.Showall, new { NUM_CATALOGO_PRECIOS }, commandType: CommandType.StoredProcedure);
     }
 
     public async Task<CatalogosPreciosDetalle?> ShowbyidAsync(int NUM_CATALOGO_PRECIOS, string COD_PRODUCTO)
@@ -46,6 +46,8 @@ public class CatalogosPreciosDetalleRepository : ICatalogosPreciosDetalleReposit
         p.Add("COD_SKU_INTERMEDIARIO", dto.COD_SKU_INTERMEDIARIO);
         p.Add("DES_SKU_INTERMEDIARIO", dto.DES_SKU_INTERMEDIARIO);
         p.Add("PRE_UNITARIO", dto.PRE_UNITARIO);
+        p.Add("TAS_DESCUENTO", dto.TAS_DESCUENTO);
+        p.Add("VAL_DESCUENTO", dto.VAL_DESCUENTO);
         p.Add("COD_TIPO_ESTADO", dto.COD_TIPO_ESTADO);
         p.Add("COD_ESTADO", dto.COD_ESTADO);
         p.Add("COD_USUARIO_REGISTRO", codUsuario);
@@ -76,6 +78,8 @@ try
         p.Add("COD_SKU_INTERMEDIARIO", dto.COD_SKU_INTERMEDIARIO);
         p.Add("DES_SKU_INTERMEDIARIO", dto.DES_SKU_INTERMEDIARIO);
         p.Add("PRE_UNITARIO", dto.PRE_UNITARIO);
+        p.Add("TAS_DESCUENTO", dto.TAS_DESCUENTO);
+        p.Add("VAL_DESCUENTO", dto.VAL_DESCUENTO);
         p.Add("COD_TIPO_ESTADO", dto.COD_TIPO_ESTADO);
         p.Add("COD_ESTADO", dto.COD_ESTADO);
         p.Add("COD_USUARIO_REGISTRO", codUsuario);

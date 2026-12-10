@@ -8,7 +8,7 @@ namespace KonSolutionsApi.API.Controllers;
 
 [Authorize]
 [Route("api/v1/comercial/sub-canales-venta")]
-[ExigePermiso("COMERCIAL.SUB_CANALES_VENTA")]
+[ExigePermiso("COMERCIAL.CANALES_VENTA")]
 public class SubCanalesVentaController : BaseController
 {
     private readonly ISubCanalesVentaService _service;

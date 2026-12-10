@@ -44,8 +44,20 @@ public class FormasPagoRepository : IFormasPagoRepository
         p.Add("COD_FORMA_PAGO", dto.COD_FORMA_PAGO);
         p.Add("DES_FORMA_PAGO", dto.DES_FORMA_PAGO);
         p.Add("FLG_EFECTIVO", dto.FLG_EFECTIVO ?? false);
+        p.Add("FLG_TARJETA", dto.FLG_TARJETA ?? false);
+        p.Add("FLG_PAYPAL", dto.FLG_PAYPAL ?? false);
+        p.Add("FLG_BILLETERA_ELECTRONICA", dto.FLG_BILLETERA_ELECTRONICA ?? false);
+        p.Add("FLG_LETRA_CAMBIO", dto.FLG_LETRA_CAMBIO ?? false);
+        p.Add("FLG_DEPOSITO", dto.FLG_DEPOSITO ?? false);
+        p.Add("FLG_TRANSFERENCIA", dto.FLG_TRANSFERENCIA ?? false);
+        p.Add("FLG_NOTA_CREDITO", dto.FLG_NOTA_CREDITO ?? false);
+        p.Add("FLG_DETRACCION", dto.FLG_DETRACCION ?? false);
+        p.Add("FLG_CHEQUE", dto.FLG_CHEQUE ?? false);
+        p.Add("FLG_POS", dto.FLG_POS ?? false);
+        p.Add("FLG_RENDICION", dto.FLG_RENDICION ?? false);
         p.Add("COD_FORMA_PAGO_SUNAT", dto.COD_FORMA_PAGO_SUNAT);
         p.Add("IMG_ICONO", dto.IMG_ICONO, System.Data.DbType.Binary);
+        p.Add("DES_QR_PLANTILLA", string.IsNullOrWhiteSpace(dto.DES_QR_PLANTILLA) ? null : dto.DES_QR_PLANTILLA.Trim());
 try
     {
                 var r = await conn.QueryFirstOrDefaultAsync<WriteResult>(SP.SCHEMAComercial.FormasPago.Insert, p, commandType: CommandType.StoredProcedure);
@@ -70,8 +82,20 @@ try
         p.Add("COD_FORMA_PAGO", dto.COD_FORMA_PAGO);
         p.Add("DES_FORMA_PAGO", dto.DES_FORMA_PAGO);
         p.Add("FLG_EFECTIVO", dto.FLG_EFECTIVO ?? false);
+        p.Add("FLG_TARJETA", dto.FLG_TARJETA ?? false);
+        p.Add("FLG_PAYPAL", dto.FLG_PAYPAL ?? false);
+        p.Add("FLG_BILLETERA_ELECTRONICA", dto.FLG_BILLETERA_ELECTRONICA ?? false);
+        p.Add("FLG_LETRA_CAMBIO", dto.FLG_LETRA_CAMBIO ?? false);
+        p.Add("FLG_DEPOSITO", dto.FLG_DEPOSITO ?? false);
+        p.Add("FLG_TRANSFERENCIA", dto.FLG_TRANSFERENCIA ?? false);
+        p.Add("FLG_NOTA_CREDITO", dto.FLG_NOTA_CREDITO ?? false);
+        p.Add("FLG_DETRACCION", dto.FLG_DETRACCION ?? false);
+        p.Add("FLG_CHEQUE", dto.FLG_CHEQUE ?? false);
+        p.Add("FLG_POS", dto.FLG_POS ?? false);
+        p.Add("FLG_RENDICION", dto.FLG_RENDICION ?? false);
         p.Add("COD_FORMA_PAGO_SUNAT", dto.COD_FORMA_PAGO_SUNAT);
         p.Add("IMG_ICONO", dto.IMG_ICONO, System.Data.DbType.Binary);
+        p.Add("DES_QR_PLANTILLA", string.IsNullOrWhiteSpace(dto.DES_QR_PLANTILLA) ? null : dto.DES_QR_PLANTILLA.Trim());
 try
     {
                 var r = await conn.QueryFirstOrDefaultAsync<WriteResult>(SP.SCHEMAComercial.FormasPago.Update, p, commandType: CommandType.StoredProcedure);

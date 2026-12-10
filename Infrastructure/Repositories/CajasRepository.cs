@@ -44,6 +44,7 @@ public class CajasRepository : ICajasRepository
         p.Add("COD_CAJA", dto.COD_CAJA);
         p.Add("DES_CAJA", dto.DES_CAJA);
         p.Add("COD_SUCURSAL", dto.COD_SUCURSAL);
+        p.Add("COD_ZONIFICACION", string.IsNullOrWhiteSpace(dto.COD_ZONIFICACION) ? null : dto.COD_ZONIFICACION.Trim());
         p.Add("NUM_SERIE", dto.NUM_SERIE);
         p.Add("COD_CUENTA_CONTABLE", dto.COD_CUENTA_CONTABLE);
         p.Add("COD_TIPO_ESTADO", dto.COD_TIPO_ESTADO);
@@ -74,6 +75,7 @@ try
         p.Add("COD_CAJA", dto.COD_CAJA);
         p.Add("DES_CAJA", dto.DES_CAJA);
         p.Add("COD_SUCURSAL", dto.COD_SUCURSAL);
+        p.Add("COD_ZONIFICACION", string.IsNullOrWhiteSpace(dto.COD_ZONIFICACION) ? null : dto.COD_ZONIFICACION.Trim());
         p.Add("NUM_SERIE", dto.NUM_SERIE);
         p.Add("COD_CUENTA_CONTABLE", dto.COD_CUENTA_CONTABLE);
         p.Add("COD_TIPO_ESTADO", dto.COD_TIPO_ESTADO);

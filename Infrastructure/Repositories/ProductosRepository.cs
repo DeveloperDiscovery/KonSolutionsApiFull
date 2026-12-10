@@ -55,6 +55,18 @@ public class ProductosRepository : IProductosRepository
         return await ComboboxReader.LeerAsync(conn, SP.SCHEMAEstandar.Productos.Showcombox);
     }
 
+    /// <summary>Solo los productos de SERVICIO (familia con FLG_BIEN = 0): para elegir, por ejemplo, el producto de la propina de mozo.</summary>
+    public async Task<IEnumerable<ComboboxItem>> ShowcomboxServiciosAsync()
+    {
+        using var conn = _db.CreateConnection();
+        return await conn.QueryAsync<ComboboxItem>(
+            @"SELECT Id = P.COD_PRODUCTO, Texto = P.DES_PRODUCTO
+              FROM ESTANDAR.PRODUCTOS P
+              JOIN ESTANDAR.FAMILIAS_PRODUCTO F ON F.COD_GRUPO_PRODUCTO = P.COD_GRUPO_PRODUCTO AND F.COD_FAMILIA_PRODUCTO = P.COD_FAMILIA_PRODUCTO
+              WHERE ISNULL(F.FLG_BIEN, 0) = 0
+              ORDER BY P.DES_PRODUCTO");
+    }
+
     public async Task<IEnumerable<Productos>> SearchAsync(ProductosSearchDto dto)
     {
         using var conn = _db.CreateConnection();
@@ -93,6 +105,7 @@ public class ProductosRepository : IProductosRepository
         p.Add("COD_TIPO_PRODUCTO", dto.COD_TIPO_PRODUCTO);
         p.Add("COD_CUBSO", dto.COD_CUBSO);
         p.Add("FLG_INDIVISIBLE", dto.FLG_INDIVISIBLE);
+        p.Add("NUM_LEAD_TIME_MINUTOS", dto.NUM_LEAD_TIME_MINUTOS);
         p.Add("COD_TIPO_ESTADO", dto.COD_TIPO_ESTADO);
         p.Add("COD_ESTADO", dto.COD_ESTADO);
         p.Add("COD_USUARIO_REGISTRO", codUsuario);
@@ -139,6 +152,7 @@ try
         p.Add("COD_TIPO_PRODUCTO", dto.COD_TIPO_PRODUCTO);
         p.Add("COD_CUBSO", dto.COD_CUBSO);
         p.Add("FLG_INDIVISIBLE", dto.FLG_INDIVISIBLE);
+        p.Add("NUM_LEAD_TIME_MINUTOS", dto.NUM_LEAD_TIME_MINUTOS);
         p.Add("COD_TIPO_ESTADO", dto.COD_TIPO_ESTADO);
         p.Add("COD_ESTADO", dto.COD_ESTADO);
         p.Add("COD_USUARIO_REGISTRO", codUsuario);

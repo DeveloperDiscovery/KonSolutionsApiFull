@@ -153,7 +153,7 @@ public class ErrorLogService
                 cmd.Parameters.AddWithValue("@PARAMETROS", parametros ?? string.Empty);
                 cmd.ExecuteNonQuery();
             }
-            catch { }
+            catch (Exception) { /* el registro de errores no puede fallar ni generar otro error */ }
         }
     }
 
@@ -190,7 +190,7 @@ public class ErrorLogService
                     $"[{DateTime.Now:HH:mm:ss.fff}] [{origen}] {mensaje}" +
                     (string.IsNullOrWhiteSpace(detalle) ? "" : $"\n   {detalle}") + "\n");
             }
-            catch { }
+            catch (Exception) { /* el registro de errores no puede fallar ni generar otro error */ }
         }
     }
 
@@ -226,7 +226,7 @@ public class ErrorLogService
             _ = Task.Run(() =>
             {
                 try { lock (_traceLock) { File.AppendAllText(ruta, linea); } }
-                catch { }
+                catch (Exception) { /* el registro de errores no puede fallar ni generar otro error */ }
             });
         }
     }

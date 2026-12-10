@@ -46,7 +46,7 @@ public class CubsoSunatService : ICubsoSunatService
     public async Task<ApiResponse<WriteResult>> InsertAsync(CubsoSunatInsertDto dto)
     {
         try { var r = await _repo.InsertAsync(dto);
-              return ApiResponse<WriteResult>.Ok(r, "Registro guardado."); }
+              return ApiResponse<WriteResult>.FromWriteResult(r, "Registro guardado."); }
         catch (Exception ex) { _log.LogError(ex, Programa, Clase, nameof(InsertAsync));
               return ApiResponse<WriteResult>.Fail(ex.Message); }
     }
@@ -54,7 +54,7 @@ public class CubsoSunatService : ICubsoSunatService
     public async Task<ApiResponse<WriteResult>> UpdateAsync(CubsoSunatUpdateDto dto)
     {
         try { var r = await _repo.UpdateAsync(dto);
-              return ApiResponse<WriteResult>.Ok(r, "Registro guardado."); }
+              return ApiResponse<WriteResult>.FromWriteResult(r, "Registro guardado."); }
         catch (Exception ex) { _log.LogError(ex, Programa, Clase, nameof(UpdateAsync));
               return ApiResponse<WriteResult>.Fail(ex.Message); }
     }
@@ -62,7 +62,7 @@ public class CubsoSunatService : ICubsoSunatService
     public async Task<ApiResponse<WriteResult>> DeleteAsync(string COD_CUBSO)
     {
         try { var r = await _repo.DeleteAsync(COD_CUBSO);
-              return ApiResponse<WriteResult>.Ok(r, "Registro eliminado."); }
+              return ApiResponse<WriteResult>.FromWriteResult(r, "Registro eliminado."); }
         catch (Exception ex) { _log.LogError(ex, Programa, Clase, nameof(DeleteAsync));
               return ApiResponse<WriteResult>.Fail(ex.Message); }
     }
@@ -70,7 +70,7 @@ public class CubsoSunatService : ICubsoSunatService
     public async Task<ApiResponse<WriteResult>> UploadJsonAsync(string jsonArray)
     {
         try { var r = await _repo.UploadJsonAsync(jsonArray);
-              return ApiResponse<WriteResult>.Ok(r, "Códigos CUBSO cargados."); }
+              return ApiResponse<WriteResult>.FromWriteResult(r, "Códigos CUBSO cargados."); }
         catch (Exception ex) { _log.LogError(ex, Programa, Clase, nameof(UploadJsonAsync));
               return ApiResponse<WriteResult>.Fail(ex.Message); }
     }

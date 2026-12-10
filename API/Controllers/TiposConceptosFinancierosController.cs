@@ -6,45 +6,36 @@ using KonSolutionsApi.Domain.Models.Finanzas;
 
 namespace KonSolutionsApi.API.Controllers;
 
+/// <summary>Tipos de conceptos financieros (el padre del módulo).</summary>
 [Authorize]
 [Route("api/v1/finanzas/tipos-conceptos-financieros")]
 [ExigePermiso("FINANZAS.TIPOS_CONCEPTOS_FINANCIEROS")]
 public class TiposConceptosFinancierosController : BaseController
 {
-    private readonly ITiposConceptosFinancierosService _service;
-    public TiposConceptosFinancierosController(ITiposConceptosFinancierosService service) => _service = service;
+    private readonly IConceptosFinancierosService _service;
+    public TiposConceptosFinancierosController(IConceptosFinancierosService service) => _service = service;
 
     [HttpGet]
-    public async Task<IActionResult> GetAll()
-    { var r = await _service.GetAllAsync(); return r.Success ? Ok(r) : BadRequest(r); }
-
-    [HttpGet("{COD_TIPO_CONCEPTO_FINANCIERO}")]
-    public async Task<IActionResult> GetById(string COD_TIPO_CONCEPTO_FINANCIERO)
-    { var r = await _service.GetByIdAsync(COD_TIPO_CONCEPTO_FINANCIERO); return r.Success ? Ok(r) : NotFound(r); }
-
-    [HttpGet("combobox")]
-    public async Task<IActionResult> GetCombobox()
-    { var r = await _service.GetComboboxAsync(); return r.Success ? Ok(r) : BadRequest(r); }
+    public async Task<IActionResult> GetAll() { var r = await _service.TiposAsync(null); return r.Success ? Ok(r) : BadRequest(r); }
 
     [HttpGet("search")]
-    public async Task<IActionResult> Search([FromQuery] TiposConceptosFinancierosSearchDto dto)
-    { var r = await _service.SearchAsync(dto); return r.Success ? Ok(r) : BadRequest(r); }
+    public async Task<IActionResult> Search([FromQuery] string? search) { var r = await _service.TiposAsync(search); return r.Success ? Ok(r) : BadRequest(r); }
 
-    // POST = crear, PUT = modificar. El SP _INSERT ya no hace upsert.
+    [HttpGet("combobox")]
+    public async Task<IActionResult> Combobox() { var r = await _service.TiposComboboxAsync(); return r.Success ? Ok(r) : BadRequest(r); }
+
+    [HttpGet("{cod}")]
+    public async Task<IActionResult> GetById(string cod) { var r = await _service.TipoAsync(cod); return r.Success ? Ok(r) : NotFound(r); }
+
+    /// <summary>Alta y cambio: un solo SP (actualiza y, si no existe, inserta).</summary>
     [HttpPost]
-    public async Task<IActionResult> Insert([FromBody] TiposConceptosFinancierosInsertDto dto)
-    { if (!ModelState.IsValid) return BadRequest(ModelState);
-      var r = await _service.InsertAsync(dto);
-      return r.Success ? StatusCode(201, r) : BadRequest(r); }
+    public async Task<IActionResult> Insert([FromBody] TipoConceptoFinancieroDto dto)
+    { if (!ModelState.IsValid) return BadRequest(ModelState); var r = await _service.TipoGuardarAsync(dto, GetCodUsuario(), GetEstacion()); return r.Success ? StatusCode(201, r) : BadRequest(r); }
 
     [HttpPut]
-    public async Task<IActionResult> Update([FromBody] TiposConceptosFinancierosUpdateDto dto)
-    { if (!ModelState.IsValid) return BadRequest(ModelState);
-      var r = await _service.UpdateAsync(dto);
-      return r.Success ? Ok(r) : BadRequest(r); }
+    public async Task<IActionResult> Update([FromBody] TipoConceptoFinancieroDto dto)
+    { if (!ModelState.IsValid) return BadRequest(ModelState); var r = await _service.TipoGuardarAsync(dto, GetCodUsuario(), GetEstacion()); return r.Success ? Ok(r) : BadRequest(r); }
 
-    [HttpDelete("{COD_TIPO_CONCEPTO_FINANCIERO}")]
-    public async Task<IActionResult> Delete(string COD_TIPO_CONCEPTO_FINANCIERO)
-    { var r = await _service.DeleteAsync(COD_TIPO_CONCEPTO_FINANCIERO); return r.Success ? Ok(r) : BadRequest(r); }
-
+    [HttpDelete("{cod}")]
+    public async Task<IActionResult> Delete(string cod) { var r = await _service.TipoEliminarAsync(cod); return r.Success ? Ok(r) : BadRequest(r); }
 }

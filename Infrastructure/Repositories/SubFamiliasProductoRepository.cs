@@ -67,6 +67,9 @@ public class SubFamiliasProductoRepository : ISubFamiliasProductoRepository
         p.Add("COD_ESTADO", dto.COD_ESTADO);
         p.Add("COD_USUARIO_REGISTRO", codUsuario);
         p.Add("COD_ESTACION_REGISTRO", codEstacion);
+        p.Add("IMG_PICTURE", dto.IMG_PICTURE, DbType.Binary);
+        p.Add("DES_BACKCOLOR", NuloSiVacio(dto.DES_BACKCOLOR));
+        p.Add("DES_FORECOLOR", NuloSiVacio(dto.DES_FORECOLOR));
 try
     {
                 var r = await conn.QueryFirstOrDefaultAsync<WriteResult>(SP.SCHEMAEstandar.SubFamiliasProducto.Insert, p, commandType: CommandType.StoredProcedure);

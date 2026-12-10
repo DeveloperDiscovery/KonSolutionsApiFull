@@ -75,6 +75,10 @@ public class ZonificacionRepository : IZonificacionRepository
         p.Add("IMG_PLANO", dto.IMG_PLANO, DbType.Binary);
         p.Add("COD_TIPO_ESTADO", dto.COD_TIPO_ESTADO);
         p.Add("COD_ESTADO", dto.COD_ESTADO);
+        p.Add("DES_BACKCOLOR", dto.DES_BACKCOLOR_ZONA);
+        p.Add("DES_FORECOLOR", dto.DES_FORECOLOR_ZONA);
+        p.Add("COD_PROCESO", string.IsNullOrWhiteSpace(dto.COD_PROCESO) ? null : dto.COD_PROCESO.Trim());
+        p.Add("COD_SUB_PROCESO", string.IsNullOrWhiteSpace(dto.COD_SUB_PROCESO) ? null : dto.COD_SUB_PROCESO.Trim());
         p.Add("COD_USUARIO_REGISTRO", codUsuario);
         p.Add("COD_ESTACION_REGISTRO", codEstacion);
 try

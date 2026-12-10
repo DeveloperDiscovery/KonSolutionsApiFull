@@ -12,9 +12,9 @@ public class CatalogosPreciosDetalleService : ICatalogosPreciosDetalleService
     private readonly ErrorLogService _log;
     public CatalogosPreciosDetalleService(ICatalogosPreciosDetalleRepository repo, ErrorLogService log) { _repo = repo; _log = log; }
 
-    public async Task<ApiResponse<IEnumerable<CatalogosPreciosDetalle>>> GetAllAsync()
+    public async Task<ApiResponse<IEnumerable<CatalogosPreciosDetalle>>> GetAllAsync(int NUM_CATALOGO_PRECIOS)
     {
-        try { var d = (await _repo.ShowallAsync()).ToList();
+        try { var d = (await _repo.ShowallAsync(NUM_CATALOGO_PRECIOS)).ToList();
               return ApiResponse<IEnumerable<CatalogosPreciosDetalle>>.Ok(d, total: d.Count); }
         catch (Exception ex) { _log.LogError(ex, Programa, Clase, nameof(GetAllAsync));
               return ApiResponse<IEnumerable<CatalogosPreciosDetalle>>.Fail(ex.Message); }

@@ -31,6 +31,8 @@ public class Productos
     /// es una propiedad de lo que se guarda: el mismo proceso puede dejar rollos y kilos a
     /// granel. Lo lee PROC_LOGISTICA_REQUERIMIENTOS_STOCK_MAKERESERVA.</summary>
     public bool FLG_INDIVISIBLE { get; set; }
+    /// <summary>Minutos que demora prepararse; solo para productos de una familia con produccion a pedido inmediato.</summary>
+    public int? NUM_LEAD_TIME_MINUTOS { get; set; }
     public int? COD_TIPO_ESTADO { get; set; }
     public int? COD_ESTADO { get; set; }
     public string COD_USUARIO_REGISTRO { get; set; } = string.Empty;
@@ -91,6 +93,8 @@ public class ProductosInsertDto
     /// es una propiedad de lo que se guarda: el mismo proceso puede dejar rollos y kilos a
     /// granel. Lo lee PROC_LOGISTICA_REQUERIMIENTOS_STOCK_MAKERESERVA.</summary>
     public bool FLG_INDIVISIBLE { get; set; }
+    /// <summary>Minutos que demora prepararse; solo para productos de una familia con produccion a pedido inmediato.</summary>
+    public int? NUM_LEAD_TIME_MINUTOS { get; set; }
     public int? COD_TIPO_ESTADO { get; set; }
     public int? COD_ESTADO { get; set; }
     public string COD_USUARIO_REGISTRO { get; set; } = string.Empty;
@@ -135,6 +139,8 @@ public class ProductosUpdateDto
     /// es una propiedad de lo que se guarda: el mismo proceso puede dejar rollos y kilos a
     /// granel. Lo lee PROC_LOGISTICA_REQUERIMIENTOS_STOCK_MAKERESERVA.</summary>
     public bool FLG_INDIVISIBLE { get; set; }
+    /// <summary>Minutos que demora prepararse; solo para productos de una familia con produccion a pedido inmediato.</summary>
+    public int? NUM_LEAD_TIME_MINUTOS { get; set; }
     public int? COD_TIPO_ESTADO { get; set; }
     public int? COD_ESTADO { get; set; }
     public string COD_USUARIO_REGISTRO { get; set; } = string.Empty;

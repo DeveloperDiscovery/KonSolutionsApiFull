@@ -46,7 +46,7 @@ public class ProcesosService : IProcesosService
     public async Task<ApiResponse<WriteResult>> InsertAsync(ProcesosInsertDto dto, string codUsuario, string codEstacion)
     {
         try { var r = await _repo.InsertAsync(dto, codUsuario, codEstacion);
-              return ApiResponse<WriteResult>.Ok(r, "Registro guardado."); }
+              return ApiResponse<WriteResult>.FromWriteResult(r, "Registro guardado."); }
         catch (Exception ex) { _log.LogError(ex, Programa, Clase, nameof(InsertAsync));
               return ApiResponse<WriteResult>.Fail(ex.Message); }
     }
@@ -54,7 +54,7 @@ public class ProcesosService : IProcesosService
     public async Task<ApiResponse<WriteResult>> UpdateAsync(ProcesosUpdateDto dto, string codUsuario, string codEstacion)
     {
         try { var r = await _repo.UpdateAsync(dto, codUsuario, codEstacion);
-              return ApiResponse<WriteResult>.Ok(r, "Registro guardado."); }
+              return ApiResponse<WriteResult>.FromWriteResult(r, "Registro guardado."); }
         catch (Exception ex) { _log.LogError(ex, Programa, Clase, nameof(UpdateAsync));
               return ApiResponse<WriteResult>.Fail(ex.Message); }
     }
@@ -62,7 +62,7 @@ public class ProcesosService : IProcesosService
     public async Task<ApiResponse<WriteResult>> DeleteAsync(string COD_PROCESO)
     {
         try { var r = await _repo.DeleteAsync(COD_PROCESO);
-              return ApiResponse<WriteResult>.Ok(r, "Registro eliminado."); }
+              return ApiResponse<WriteResult>.FromWriteResult(r, "Registro eliminado."); }
         catch (Exception ex) { _log.LogError(ex, Programa, Clase, nameof(DeleteAsync));
               return ApiResponse<WriteResult>.Fail(ex.Message); }
     }

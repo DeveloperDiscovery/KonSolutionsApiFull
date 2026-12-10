@@ -99,6 +99,10 @@ public class PedidosComercialesDetalleInsertDto
     public string? COD_TIPO_DESCUENTO { get; set; }
     public decimal? TAS_DESCUENTO { get; set; }
     public decimal? PRE_UNITARIO { get; set; }
+    /// <summary>true = el precio sale de los catalogos (mesa, sucursal, moneda y hora) y se congela en la linea; ignora PRE_UNITARIO y descuentos de la linea.</summary>
+    public bool FLG_PRECIO_CATALOGO { get; set; }
+    /// <summary>Hora para elegir promociones y catalogos vigentes (vacio = la hora de la linea).</summary>
+    public DateTime? FECHA_HORA_PRECIO { get; set; }
     public decimal? VAL_DESCUENTO { get; set; }
     public decimal? VAL_TOTAL { get; set; }
     /// <summary>Obligatoria para el SP desde este cambio: sin ella, Insert/Update de la
@@ -118,6 +122,21 @@ public class PedidosComercialesDetalleInsertDto
 }
 
 public class PedidosComercialesDetalleUpdateDto : PedidosComercialesDetalleInsertDto { }
+
+/// <summary>Un paso del precio CONGELADO de una linea: el catalogo base (B) o una promocion aplicada (P), tal como estaban al tomar la linea.</summary>
+public class PedidosComercialesDetallePrecio
+{
+    public int NUM_SECUENCIA { get; set; }
+    public int NUM_ORDEN { get; set; }
+    public string COD_TIPO { get; set; } = string.Empty;
+    public int? NUM_CATALOGO_PRECIOS { get; set; }
+    public string? DES_CATALOGO_PRECIOS { get; set; }
+    public decimal? PRE_ANTES { get; set; }
+    public decimal? PRE_DESPUES { get; set; }
+    public decimal? VAL_DESCUENTO { get; set; }
+    public bool FLG_RECORTADO { get; set; }
+    public DateTime? FEC_PRECIO { get; set; }
+}
 
 public class PedidosComercialesDetalleSearchDto
 {
