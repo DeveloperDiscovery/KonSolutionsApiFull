@@ -5316,6 +5316,16 @@ public static class SP
             public const string Insert = "PROC_SEGURIDAD_ROLES_USUARIO_USUARIOS_INSERT";
             public const string Delete = "PROC_SEGURIDAD_ROLES_USUARIO_USUARIOS_DELETE";
         }
+        // Asignación de Empresas por Rol (igual estructura que RolesUsuarioUsuarios, pero
+        // Rol -> Empresa en vez de Rol -> Usuario; ver 160_ROLES_USUARIO_EMPRESAS.sql).
+        public static class RolesUsuarioEmpresas
+        {
+            public const string Showall = "PROC_SEGURIDAD_ROLES_USUARIO_EMPRESAS_SHOWALL";
+            public const string Showbyid = "PROC_SEGURIDAD_ROLES_USUARIO_EMPRESAS_SHOWBYID";
+            public const string Search = "PROC_SEGURIDAD_ROLES_USUARIO_EMPRESAS_SEARCH";
+            public const string Insert = "PROC_SEGURIDAD_ROLES_USUARIO_EMPRESAS_INSERT";
+            public const string Delete = "PROC_SEGURIDAD_ROLES_USUARIO_EMPRESAS_DELETE";
+        }
         public static class Usuarios
         {
             public const string Showall = "PROC_SEGURIDAD_USUARIOS_SHOWALL";
