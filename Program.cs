@@ -858,6 +858,8 @@ builder.Services.AddScoped<IReservasStockRepository, ReservasStockRepository>();
 builder.Services.AddScoped<IReservasStockService, ReservasStockService>();
 builder.Services.AddScoped<IRolesUsuarioUsuariosRepository, RolesUsuarioUsuariosRepository>();
 builder.Services.AddScoped<IRolesUsuarioUsuariosService, RolesUsuarioUsuariosService>();
+builder.Services.AddScoped<IRolesUsuarioEmpresasRepository, RolesUsuarioEmpresasRepository>();
+builder.Services.AddScoped<IRolesUsuarioEmpresasService, RolesUsuarioEmpresasService>();
 builder.Services.AddScoped<IRolesUsuariosAplicacionesOpcionesBotonesRepository, RolesUsuariosAplicacionesOpcionesBotonesRepository>();
 builder.Services.AddScoped<IRolesUsuariosAplicacionesOpcionesBotonesService, RolesUsuariosAplicacionesOpcionesBotonesService>();
 builder.Services.AddScoped<IRolesUsuariosAplicacionesOpcionesRepository, RolesUsuariosAplicacionesOpcionesRepository>();
