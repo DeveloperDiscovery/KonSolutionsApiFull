@@ -1895,6 +1895,22 @@ public static class SP
             public const string Update = "PROC_ESTANDAR_TIPOS_EMPRESA_UPDATE";
             public const string Delete = "PROC_ESTANDAR_TIPOS_EMPRESA_DELETE";
         }
+        public static class Empresas
+        {
+            public const string Showall = "PROC_ESTANDAR_EMPRESAS_SHOWALL";
+            public const string Showbyid = "PROC_ESTANDAR_EMPRESAS_SHOWBYID";
+            public const string Showcombox = "PROC_ESTANDAR_EMPRESAS_SHOWCOMBOX";
+            public const string Search = "PROC_ESTANDAR_EMPRESAS_SEARCH";
+            public const string Insert = "PROC_ESTANDAR_EMPRESAS_INSERT";
+            public const string Update = "PROC_ESTANDAR_EMPRESAS_UPDATE";
+            public const string Delete = "PROC_ESTANDAR_EMPRESAS_DELETE";
+        }
+        public static class EmpresasDominiosCorreo
+        {
+            public const string Showbyempresa = "PROC_ESTANDAR_EMPRESAS_DOMINIOS_SHOWBYEMPRESA";
+            public const string Insert = "PROC_ESTANDAR_EMPRESAS_DOMINIOS_INSERT";
+            public const string Delete = "PROC_ESTANDAR_EMPRESAS_DOMINIOS_DELETE";
+        }
         public static class TiposEntidades
         {
             public const string Showall = "PROC_ESTANDAR_TIPOS_ENTIDADES_SHOWALL";
